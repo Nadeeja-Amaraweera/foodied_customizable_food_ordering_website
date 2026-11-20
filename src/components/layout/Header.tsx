@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, ShoppingBag, Menu, X, User as UserIcon, LogOut, ArrowRight, Utensils, Sparkles } from 'lucide-react';
+import { Search, ShoppingBag, Menu, X, LogOut, ArrowRight, Utensils, Sparkles } from 'lucide-react';
 import { User } from '../../types';
 
 export interface HeaderProps {
@@ -33,6 +33,16 @@ export const Header: React.FC<HeaderProps> = ({
   const pathname = location.pathname;
 
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const [isScrolled, setIsScrolled] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 15);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
 
   const isHome = pathname === '/';
   const isMenu = pathname === '/menu';
@@ -94,368 +104,498 @@ export const Header: React.FC<HeaderProps> = ({
   };
 
   return (
-    <header
-      className={`${
-        isTransparent
-          ? 'fixed top-0 left-0 right-0 z-50 w-full bg-gradient-to-b from-black/85 via-black/45 to-transparent backdrop-blur-[2px] transition-all duration-300'
-          : 'relative z-20 w-full'
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-8 pt-4 sm:pt-6 pb-3 sm:pb-4">
-        <div className="flex items-center justify-between gap-3">
-          {/* Brand Logo */}
-          <Link
-            to="/"
-            onClick={handleNavClick}
-            className={`text-2xl sm:text-[26px] font-black tracking-tight flex items-center gap-1.5 transition shrink-0 ${
+    <>
+      {/* ── Component-Specific Liquid Glass CSS ── */}
+      <style>{`
+        .liquid-glass-bar {
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.60) 100%);
+          backdrop-filter: blur(20px) saturate(190%);
+          -webkit-backdrop-filter: blur(20px) saturate(190%);
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 
+            0 20px 45px -15px rgba(0, 0, 0, 0.07),
+            0 6px 16px -4px rgba(0, 0, 0, 0.03),
+            inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
+            inset 0 -1px 2px 0 rgba(0, 0, 0, 0.02);
+        }
+
+        .liquid-glass-bar-dark {
+          background: linear-gradient(180deg, rgba(28, 29, 34, 0.80) 0%, rgba(16, 17, 21, 0.65) 100%);
+          backdrop-filter: blur(24px) saturate(180%);
+          -webkit-backdrop-filter: blur(24px) saturate(180%);
+          border: 1px solid rgba(255, 255, 255, 0.20);
+          box-shadow: 
+            0 20px 45px -15px rgba(0, 0, 0, 0.45),
+            0 6px 16px -4px rgba(0, 0, 0, 0.30),
+            inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.35),
+            inset 0 -1px 2px 0 rgba(0, 0, 0, 0.25);
+        }
+
+        .liquid-glass-icon-btn {
+          background: rgba(255, 255, 255, 0.65);
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 
+            0 2px 8px -1px rgba(0, 0, 0, 0.05),
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+        }
+        .liquid-glass-icon-btn:hover {
+          background: rgba(255, 255, 255, 0.95);
+        }
+
+        .liquid-glass-icon-btn-dark {
+          background: rgba(255, 255, 255, 0.12);
+          border: 1px solid rgba(255, 255, 255, 0.22);
+          box-shadow: 
+            0 2px 8px -1px rgba(0, 0, 0, 0.30),
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+          backdrop-filter: blur(12px);
+          -webkit-backdrop-filter: blur(12px);
+        }
+        .liquid-glass-icon-btn-dark:hover {
+          background: rgba(255, 255, 255, 0.22);
+        }
+
+        .liquid-cta-btn {
+          background: #111215;
+          color: #ffffff;
+          border: 1px solid rgba(255, 255, 255, 0.12);
+          box-shadow: 
+            0 4px 12px -2px rgba(0, 0, 0, 0.25),
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
+        }
+        .liquid-cta-btn:hover {
+          background: #1c1d22;
+          box-shadow: 
+            0 6px 16px -2px rgba(0, 0, 0, 0.35),
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+        }
+
+        .liquid-mobile-drawer {
+          background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.82) 100%);
+          backdrop-filter: blur(24px) saturate(190%);
+          -webkit-backdrop-filter: blur(24px) saturate(190%);
+          border: 1px solid rgba(255, 255, 255, 0.85);
+          box-shadow: 
+            0 25px 50px -12px rgba(0, 0, 0, 0.12),
+            inset 0 1.5px 1px 0 rgba(255, 255, 255, 1);
+        }
+
+        .liquid-mobile-drawer-dark {
+          background: linear-gradient(180deg, rgba(24, 25, 30, 0.92) 0%, rgba(15, 16, 20, 0.85) 100%);
+          backdrop-filter: blur(24px) saturate(180%);
+          -webkit-backdrop-filter: blur(24px) saturate(180%);
+          border: 1px solid rgba(255, 255, 255, 0.18);
+          box-shadow: 
+            0 25px 50px -12px rgba(0, 0, 0, 0.6),
+            inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.3);
+        }
+      `}</style>
+
+      {/* ── Floating Liquid Glass Header Container ── */}
+      <header
+        className="fixed top-3.5 sm:top-5 left-0 right-0 z-40 w-full px-3.5 sm:px-6 pointer-events-none transition-all duration-300"
+      >
+        <div className="max-w-[1020px] mx-auto w-full">
+          {/* ── Main Liquid Glass Floating Pill ── */}
+          <div
+            className={`pointer-events-auto w-full h-[54px] sm:h-[58px] px-3.5 sm:px-5 rounded-full flex items-center justify-between gap-3 sm:gap-6 transition-all duration-300 ${
               isTransparent
-                ? 'text-white hover:text-white/90 drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]'
-                : 'text-[#1A1A1A] hover:opacity-90'
+                ? isScrolled
+                  ? 'liquid-glass-bar-dark shadow-2xl backdrop-blur-2xl'
+                  : 'liquid-glass-bar-dark'
+                : isScrolled
+                ? 'liquid-glass-bar shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12),0_10px_25px_-5px_rgba(0,0,0,0.06),inset_0_1.5px_1px_0_rgba(255,255,255,0.95)]'
+                : 'liquid-glass-bar'
             }`}
           >
-            FOODIED
-          </Link>
-
-          {/* Desktop Navigation Bar (Preserved layout for tablet/desktop) */}
-          <nav className="hidden md:flex items-center gap-8 text-sm font-semibold">
+            {/* ── 1. Left: Brand Logo & Glass Badge ── */}
             <Link
               to="/"
-              className={`transition pb-1 ${
-                isHome
-                  ? 'text-[#8BC34A] lg:text-[#7CB342] font-black border-b-2 border-[#8BC34A]'
-                  : isTransparent
-                  ? 'text-white/90 hover:text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
-                  : 'text-[#1A1A1A] hover:text-[#558B2F]'
-              }`}
+              onClick={handleNavClick}
+              className="flex items-center gap-2.5 group cursor-pointer shrink-0 select-none"
             >
-              Home
-            </Link>
-
-            <Link
-              to="/menu"
-              className={`transition pb-1 ${
-                isMenu
-                  ? 'text-[#8BC34A] lg:text-[#7CB342] font-black border-b-2 border-[#8BC34A]'
-                  : isTransparent
-                  ? 'text-white/90 hover:text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
-                  : 'text-[#1A1A1A] hover:text-[#558B2F]'
-              }`}
-            >
-              Menu
-            </Link>
-
-            <Link
-              to="/experience"
-              className={`transition pb-1 ${
-                isExperience
-                  ? 'text-[#8BC34A] font-black border-b-2 border-[#8BC34A] drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
-                  : isTransparent
-                  ? 'text-white/90 hover:text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
-                  : 'text-[#1A1A1A] hover:text-[#558B2F]'
-              }`}
-            >
-              Experience
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleContactClick}
-              className={`transition pb-1 font-semibold cursor-pointer ${
-                isTransparent
-                  ? 'text-white/90 hover:text-white drop-shadow-[0_1px_4px_rgba(0,0,0,0.7)]'
-                  : 'text-[#1A1A1A] hover:text-[#558B2F]'
-              }`}
-            >
-              Contact Us
-            </button>
-          </nav>
-
-          {/* Action Controls & User Auth */}
-          <div className="flex items-center gap-2 sm:gap-3">
-            {/* Search Toggle (Desktop / Tablet) */}
-            {onSearchToggle && onSearchChange && (
-              <div className="relative flex items-center">
-                {isSearchOpen && (
-                  <input
-                    type="text"
-                    value={searchQuery}
-                    onChange={(event) => onSearchChange(event.target.value)}
-                    placeholder="Search dishes..."
-                    className="w-28 sm:w-48 px-3 py-1.5 mr-2 rounded-full bg-white text-xs text-gray-800 shadow-md border border-gray-200 focus:outline-none focus:ring-2 focus:ring-[#8BC34A]"
-                  />
-                )}
-                <button
-                  onClick={onSearchToggle}
-                  aria-label="Search Menu"
-                  className={`w-9 h-9 rounded-full shadow-sm flex items-center justify-center hover:scale-105 transition cursor-pointer ${
-                    isTransparent
-                      ? 'bg-white/20 text-white backdrop-blur-md border border-white/25 hover:bg-white/30'
-                      : 'bg-white text-[#1A1A1A]'
-                  }`}
-                >
-                  <Search className="w-4 h-4" />
-                </button>
+              {/* Minimal Diamond Glass Emblem matching reference image */}
+              <div
+                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${
+                  isTransparent
+                    ? 'bg-white/10 border border-white/25 shadow-inner'
+                    : 'bg-gradient-to-br from-white/95 to-white/40 border border-white shadow-[0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,1)]'
+                }`}
+              >
+                <div className="w-2.5 h-2.5 rounded-full bg-[#F66C01] shadow-[0_0_8px_rgba(246,108,1,0.6)] animate-pulse" />
               </div>
-            )}
 
-            {/* Cart Icon (with real-time item-count badge) */}
-            <button
-              onClick={handleCartClick}
-              aria-label="Shopping Bag Cart"
-              title="View Cart"
-              className={`w-9 h-9 rounded-full shadow-sm flex items-center justify-center relative hover:scale-105 transition cursor-pointer shrink-0 ${
-                isCart
-                  ? 'bg-[#8BC34A] text-white'
-                  : isTransparent
-                  ? 'bg-white/20 text-white backdrop-blur-md border border-white/25 hover:bg-white/30'
-                  : 'bg-white text-[#1A1A1A]'
-              }`}
-            >
-              <ShoppingBag className="w-4 h-4" />
-              {cartTotalCount > 0 && (
-                <span className="absolute -top-1.5 -right-1.5 w-5 h-5 rounded-full bg-[#8BC34A] text-white text-[10px] font-bold flex items-center justify-center shadow">
-                  {cartTotalCount}
-                </span>
-              )}
-            </button>
+              {/* Exact Brand Name */}
+              <span
+                className={`font-black text-lg sm:text-[19px] tracking-tight transition-colors ${
+                  isTransparent ? 'text-white' : 'text-[#141519]'
+                }`}
+              >
+                FOODIED
+                <span className="text-[#F66C01] ml-0.5">.</span>
+              </span>
+            </Link>
 
-            {/* Desktop User Profile / Account or Sign In */}
-            <div className="hidden md:flex items-center">
-              {currentUser ? (
-                <div
-                  className={`flex items-center gap-2 px-3 py-1.5 rounded-full shadow-sm border transition text-xs font-semibold ${
-                    isTransparent
-                      ? 'bg-black/35 backdrop-blur-md border-white/25 text-white'
-                      : isAccount
-                      ? 'bg-white text-gray-800 border-[#8BC34A] ring-2 ring-[#8BC34A]/25'
-                      : 'bg-white text-gray-800 border-gray-200/80 hover:border-gray-300'
-                  }`}
-                >
-                  <Link
-                    to="/account"
-                    title="View My Account & Orders"
-                    className={`flex items-center gap-1.5 transition cursor-pointer ${
-                      isTransparent ? 'text-white hover:text-[#8BC34A]' : 'hover:text-[#558B2F]'
+            {/* ── 2. Center: Navigation Links ── */}
+            <nav className="hidden md:flex items-center gap-4 lg:gap-8 text-xs lg:text-sm font-medium">
+              <Link
+                to="/"
+                className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
+                  isHome
+                    ? isTransparent
+                      ? 'text-white font-bold'
+                      : 'text-[#111215] font-bold'
+                    : isTransparent
+                    ? 'text-white/70 hover:text-white'
+                    : 'text-[#4B5563] hover:text-[#111215]'
+                }`}
+              >
+                <span>Home</span>
+                {isHome && (
+                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#F66C01] rounded-full shadow-[0_0_6px_rgba(246,108,1,0.6)]" />
+                )}
+              </Link>
+
+              <Link
+                to="/menu"
+                className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
+                  isMenu
+                    ? isTransparent
+                      ? 'text-white font-bold'
+                      : 'text-[#111215] font-bold'
+                    : isTransparent
+                    ? 'text-white/70 hover:text-white'
+                    : 'text-[#4B5563] hover:text-[#111215]'
+                }`}
+              >
+                <span>Menu</span>
+                {isMenu && (
+                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#F66C01] rounded-full shadow-[0_0_6px_rgba(246,108,1,0.6)]" />
+                )}
+              </Link>
+
+              <Link
+                to="/experience"
+                className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
+                  isExperience
+                    ? isTransparent
+                      ? 'text-white font-bold'
+                      : 'text-[#111215] font-bold'
+                    : isTransparent
+                    ? 'text-white/70 hover:text-white'
+                    : 'text-[#4B5563] hover:text-[#111215]'
+                }`}
+              >
+                <span>Experience</span>
+                {isExperience && (
+                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#F66C01] rounded-full shadow-[0_0_6px_rgba(246,108,1,0.6)]" />
+                )}
+              </Link>
+
+              <button
+                type="button"
+                onClick={handleContactClick}
+                className={`transition-colors duration-150 py-1 cursor-pointer font-medium whitespace-nowrap ${
+                  isTransparent
+                    ? 'text-white/70 hover:text-white'
+                    : 'text-[#4B5563] hover:text-[#111215]'
+                }`}
+              >
+                Contact Us
+              </button>
+            </nav>
+
+            {/* ── 3. Right: Action Controls & Primary CTA ── */}
+            <div className="flex items-center gap-2 sm:gap-2.5">
+              {/* Optional Search Bar Input & Toggle */}
+              {onSearchToggle && onSearchChange && (
+                <div className="relative hidden sm:flex items-center">
+                  {isSearchOpen && (
+                    <input
+                      type="text"
+                      value={searchQuery}
+                      onChange={(event) => onSearchChange(event.target.value)}
+                      placeholder="Search dishes..."
+                      className="w-32 lg:w-44 px-3 py-1.5 mr-2 rounded-full bg-white/90 text-xs text-gray-800 shadow-sm border border-white/80 focus:outline-none focus:ring-2 focus:ring-[#F66C01]"
+                    />
+                  )}
+                  <button
+                    onClick={onSearchToggle}
+                    aria-label="Search Menu"
+                    className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                      isTransparent
+                        ? 'liquid-glass-icon-btn-dark text-white'
+                        : 'liquid-glass-icon-btn text-[#141519]'
                     }`}
                   >
-                    <span className="w-6 h-6 rounded-full bg-[#8BC34A] text-white flex items-center justify-center text-[10px] font-black uppercase shadow-xs">
-                      {currentUser.email?.[0]?.toUpperCase() || 'U'}
-                    </span>
-                    <span className="max-w-[110px] truncate">
-                      {currentUser.username || currentUser.email?.split('@')[0] || 'My Account'}
-                    </span>
-                  </Link>
-                  {onLogout && (
-                    <button
-                      onClick={onLogout}
-                      title="Sign out"
-                      className={`text-[11px] font-normal underline ml-1 cursor-pointer ${
-                        isTransparent ? 'text-white/70 hover:text-red-400' : 'text-gray-400 hover:text-red-500'
+                    <Search className="w-3.5 h-3.5" />
+                  </button>
+                </div>
+              )}
+
+              {/* Cart Button with Count Badge */}
+              <button
+                onClick={handleCartClick}
+                aria-label="Shopping Bag Cart"
+                title="View Cart"
+                className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center relative transition-all cursor-pointer shrink-0 ${
+                  isCart
+                    ? 'bg-[#F66C01] text-white shadow-sm'
+                    : isTransparent
+                    ? 'liquid-glass-icon-btn-dark text-white'
+                    : 'liquid-glass-icon-btn text-[#141519]'
+                }`}
+              >
+                <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
+                {cartTotalCount > 0 && (
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#F66C01] text-white text-[9px] font-black flex items-center justify-center shadow-sm">
+                    {cartTotalCount}
+                  </span>
+                )}
+              </button>
+
+              {/* Desktop User Account / Primary Dark Pill CTA Button */}
+              <div className="hidden md:flex items-center pl-1">
+                {currentUser ? (
+                  <div className="flex items-center gap-1.5">
+                    <Link
+                      to="/account"
+                      title="View My Account & Orders"
+                      className={`flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98] ${
+                        isAccount
+                          ? 'bg-[#111215] text-white ring-2 ring-[#F66C01]/50'
+                          : isTransparent
+                          ? 'bg-white/15 text-white hover:bg-white/25 border border-white/20'
+                          : 'liquid-cta-btn'
                       }`}
                     >
-                      Logout
-                    </button>
-                  )}
-                </div>
-              ) : (
-                <div className="flex items-center gap-2">
-                  <button
-                    onClick={onAuthNavigate || (() => navigate('/login'))}
-                    className={`px-3.5 py-2 rounded-full font-semibold text-xs sm:text-sm transition cursor-pointer ${
-                      isTransparent ? 'text-white/90 hover:text-white drop-shadow-sm' : 'text-[#1A1A1A] hover:text-[#558B2F]'
-                    }`}
-                  >
-                    Sign In
-                  </button>
-                  <button
-                    onClick={onAuthNavigate || (() => navigate('/register'))}
-                    className={`px-5 py-2 rounded-full font-semibold text-xs sm:text-sm shadow-sm hover:shadow-md hover:scale-105 transition cursor-pointer ${
-                      isTransparent
-                        ? 'bg-[#8BC34A] text-white hover:bg-[#7CB342] shadow-[0_4px_14px_rgba(139,195,74,0.4)]'
-                        : 'bg-white text-[#1A1A1A]'
-                    }`}
-                  >
-                    Sign Up
-                  </button>
-                </div>
-              )}
-            </div>
-
-            {/* Mobile Hamburger Toggle Button */}
-            <button
-              type="button"
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              aria-label={isMobileMenuOpen ? 'Close Navigation Menu' : 'Open Navigation Menu'}
-              aria-expanded={isMobileMenuOpen}
-              className={`md:hidden w-9 h-9 rounded-full flex items-center justify-center shadow-sm transition-all duration-200 cursor-pointer ${
-                isTransparent
-                  ? 'bg-white/20 text-white backdrop-blur-md border border-white/25 hover:bg-white/30'
-                  : 'bg-white text-gray-800 border border-gray-200 hover:bg-gray-50'
-              }`}
-            >
-              {isMobileMenuOpen ? (
-                <X className="w-5 h-5 transition-transform duration-200" />
-              ) : (
-                <Menu className="w-5 h-5 transition-transform duration-200" />
-              )}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* ── Mobile Hamburger Drawer Overlay ── */}
-      {isMobileMenuOpen && (
-        <div
-          className={`md:hidden fixed inset-x-0 top-[65px] sm:top-[74px] bottom-0 z-50 flex flex-col justify-between overflow-y-auto px-6 py-6 transition-all duration-300 animate-fadeIn ${
-            isTransparent
-              ? 'bg-[#0c0a09]/95 text-white backdrop-blur-xl border-t border-white/10'
-              : 'bg-white/95 text-gray-800 backdrop-blur-xl border-t border-gray-100 shadow-2xl'
-          }`}
-        >
-          {/* Main Navigation Links List with Large Touch Targets */}
-          <div className="space-y-2">
-            <p className="text-[10px] uppercase font-black tracking-widest text-[#8BC34A] px-3 mb-2">
-              Navigation
-            </p>
-
-            <Link
-              to="/"
-              onClick={handleNavClick}
-              className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-base font-extrabold transition ${
-                isHome
-                  ? 'bg-[#8BC34A] text-white shadow-md shadow-[#8BC34A]/25'
-                  : isTransparent
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-gray-800 hover:bg-gray-100'
-              }`}
-            >
-              <span>Home</span>
-              <ArrowRight className="w-4 h-4 opacity-70" />
-            </Link>
-
-            <Link
-              to="/menu"
-              onClick={handleNavClick}
-              className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-base font-extrabold transition ${
-                isMenu
-                  ? 'bg-[#8BC34A] text-white shadow-md shadow-[#8BC34A]/25'
-                  : isTransparent
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-gray-800 hover:bg-gray-100'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <Utensils className="w-4 h-4" />
-                <span>Our Food Menu</span>
-              </div>
-              <ArrowRight className="w-4 h-4 opacity-70" />
-            </Link>
-
-            <Link
-              to="/experience"
-              onClick={handleNavClick}
-              className={`flex items-center justify-between px-4 py-3.5 rounded-2xl text-base font-extrabold transition ${
-                isExperience
-                  ? 'bg-[#8BC34A] text-white shadow-md shadow-[#8BC34A]/25'
-                  : isTransparent
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-gray-800 hover:bg-gray-100'
-              }`}
-            >
-              <div className="flex items-center gap-2.5">
-                <Sparkles className="w-4 h-4" />
-                <span>Food Experience</span>
-              </div>
-              <ArrowRight className="w-4 h-4 opacity-70" />
-            </Link>
-
-            <button
-              type="button"
-              onClick={handleContactClick}
-              className={`w-full flex items-center justify-between px-4 py-3.5 rounded-2xl text-base font-extrabold text-left transition ${
-                isTransparent
-                  ? 'text-white hover:bg-white/10'
-                  : 'text-gray-800 hover:bg-gray-100'
-              }`}
-            >
-              <span>Contact Us</span>
-              <ArrowRight className="w-4 h-4 opacity-70" />
-            </button>
-          </div>
-
-          {/* User Account / Sign In Section at bottom of Drawer */}
-          <div
-            className={`pt-6 mt-6 border-t ${
-              isTransparent ? 'border-white/10' : 'border-gray-100'
-            }`}
-          >
-            {currentUser ? (
-              <div className="space-y-3">
-                <Link
-                  to="/account"
-                  onClick={handleNavClick}
-                  className={`flex items-center gap-3 p-3 rounded-2xl transition ${
-                    isTransparent ? 'bg-white/10 text-white' : 'bg-gray-50 text-gray-800'
-                  }`}
-                >
-                  <span className="w-10 h-10 rounded-full bg-[#8BC34A] text-white flex items-center justify-center font-black text-sm uppercase shadow-xs shrink-0">
-                    {currentUser.email?.[0]?.toUpperCase() || 'U'}
-                  </span>
-                  <div className="min-w-0 flex-1">
-                    <p className="text-sm font-black truncate">
-                      {currentUser.username || currentUser.email?.split('@')[0]}
-                    </p>
-                    <p className="text-xs text-gray-400 truncate">{currentUser.email}</p>
+                      <span className="w-6 h-6 rounded-full bg-[#F66C01] text-white flex items-center justify-center text-[10px] font-black uppercase shadow-xs shrink-0">
+                        {currentUser.email?.[0]?.toUpperCase() || 'U'}
+                      </span>
+                      <span className="text-xs font-semibold max-w-[100px] truncate">
+                        {currentUser.username || currentUser.email?.split('@')[0] || 'My Account'}
+                      </span>
+                    </Link>
+                    {onLogout && (
+                      <button
+                        onClick={onLogout}
+                        title="Sign out"
+                        className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
+                          isTransparent
+                            ? 'text-white/60 hover:text-red-400'
+                            : 'text-gray-400 hover:text-red-500'
+                        }`}
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                      </button>
+                    )}
                   </div>
-                  <span className="text-xs font-bold text-[#8BC34A]">View Orders</span>
-                </Link>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={onAuthNavigate || (() => navigate('/login'))}
+                      className={`text-xs font-semibold px-2.5 py-1.5 transition-colors cursor-pointer ${
+                        isTransparent
+                          ? 'text-white/80 hover:text-white'
+                          : 'text-[#4B5563] hover:text-[#111215]'
+                      }`}
+                    >
+                      Sign In
+                    </button>
 
-                {onLogout && (
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setIsMobileMenuOpen(false);
-                      onLogout();
-                    }}
-                    className="w-full py-3 px-4 rounded-2xl text-xs font-bold text-red-500 hover:bg-red-50 flex items-center justify-center gap-2 transition border border-red-200/50"
-                  >
-                    <LogOut className="w-4 h-4" />
-                    <span>Sign Out</span>
-                  </button>
+                    {/* Primary Dark Pill Button matching reference image ("Get Started") */}
+                    <button
+                      onClick={onAuthNavigate || (() => navigate('/register'))}
+                      className="liquid-cta-btn rounded-full px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
+                    >
+                      <span>Get Started</span>
+                    </button>
+                  </div>
                 )}
               </div>
-            ) : (
-              <div className="grid grid-cols-2 gap-3">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onAuthNavigate ? onAuthNavigate() : navigate('/login');
-                  }}
-                  className={`py-3.5 px-4 rounded-2xl text-sm font-extrabold text-center transition ${
-                    isTransparent
-                      ? 'bg-white/10 text-white hover:bg-white/20'
-                      : 'bg-gray-100 text-gray-800 hover:bg-gray-200'
+
+              {/* Mobile Hamburger Drawer Toggle */}
+              <button
+                type="button"
+                onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+                aria-label="Toggle navigation menu"
+                aria-expanded={isMobileMenuOpen}
+                className={`md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
+                  isTransparent
+                    ? 'liquid-glass-icon-btn-dark text-white'
+                    : 'liquid-glass-icon-btn text-[#141519]'
+                }`}
+              >
+                {isMobileMenuOpen ? (
+                  <X className="w-4 h-4" />
+                ) : (
+                  <Menu className="w-4 h-4" />
+                )}
+              </button>
+            </div>
+          </div>
+
+          {/* ── 4. Mobile Navigation Liquid Glass Dropdown Card ── */}
+          {isMobileMenuOpen && (
+            <div
+              className={`md:hidden pointer-events-auto mt-2.5 w-full rounded-3xl p-5 transition-all duration-300 animate-in fade-in slide-in-from-top-2 ${
+                isTransparent ? 'liquid-mobile-drawer-dark' : 'liquid-mobile-drawer'
+              }`}
+            >
+              {/* Navigation links */}
+              <div className="space-y-1.5">
+                <p className="text-[10px] uppercase font-bold tracking-widest text-[#F66C01] px-2 mb-2">
+                  Navigation
+                </p>
+
+                <Link
+                  to="/"
+                  onClick={handleNavClick}
+                  className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
+                    isHome
+                      ? 'bg-[#111215] text-white shadow-sm'
+                      : isTransparent
+                      ? 'text-white hover:bg-white/10'
+                      : 'text-gray-800 hover:bg-black/5'
                   }`}
                 >
-                  Sign In
-                </button>
+                  <span>Home</span>
+                  <ArrowRight className="w-4 h-4 opacity-70" />
+                </Link>
+
+                <Link
+                  to="/menu"
+                  onClick={handleNavClick}
+                  className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
+                    isMenu
+                      ? 'bg-[#111215] text-white shadow-sm'
+                      : isTransparent
+                      ? 'text-white hover:bg-white/10'
+                      : 'text-gray-800 hover:bg-black/5'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Utensils className="w-4 h-4" />
+                    <span>Food Menu</span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 opacity-70" />
+                </Link>
+
+                <Link
+                  to="/experience"
+                  onClick={handleNavClick}
+                  className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
+                    isExperience
+                      ? 'bg-[#111215] text-white shadow-sm'
+                      : isTransparent
+                      ? 'text-white hover:bg-white/10'
+                      : 'text-gray-800 hover:bg-black/5'
+                  }`}
+                >
+                  <div className="flex items-center gap-2.5">
+                    <Sparkles className="w-4 h-4" />
+                    <span>Food Experience</span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 opacity-70" />
+                </Link>
+
                 <button
                   type="button"
-                  onClick={() => {
-                    setIsMobileMenuOpen(false);
-                    onAuthNavigate ? onAuthNavigate() : navigate('/register');
-                  }}
-                  className="py-3.5 px-4 rounded-2xl text-sm font-extrabold bg-[#8BC34A] text-white hover:bg-[#7CB342] shadow-md shadow-[#8BC34A]/30 text-center transition"
+                  onClick={handleContactClick}
+                  className={`w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-left transition-colors cursor-pointer ${
+                    isTransparent
+                      ? 'text-white hover:bg-white/10'
+                      : 'text-gray-800 hover:bg-black/5'
+                  }`}
                 >
-                  Sign Up
+                  <span>Contact Us</span>
+                  <ArrowRight className="w-4 h-4 opacity-70" />
                 </button>
               </div>
-            )}
-          </div>
+
+              {/* Mobile Auth / Profile Section */}
+              <div
+                className={`pt-4 mt-4 border-t ${
+                  isTransparent ? 'border-white/15' : 'border-black/5'
+                }`}
+              >
+                {currentUser ? (
+                  <div className="space-y-2.5">
+                    <Link
+                      to="/account"
+                      onClick={handleNavClick}
+                      className={`flex items-center gap-3 p-3 rounded-2xl transition-colors ${
+                        isTransparent ? 'bg-white/10 text-white' : 'bg-black/5 text-gray-900'
+                      }`}
+                    >
+                      <span className="w-9 h-9 rounded-full bg-[#F66C01] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs shrink-0">
+                        {currentUser.email?.[0]?.toUpperCase() || 'U'}
+                      </span>
+                      <div className="min-w-0 flex-1">
+                        <p className="text-xs font-bold truncate">
+                          {currentUser.username || currentUser.email?.split('@')[0]}
+                        </p>
+                        <p className="text-[11px] text-gray-400 truncate">{currentUser.email}</p>
+                      </div>
+                      <span className="text-[11px] font-bold text-[#F66C01]">View Orders</span>
+                    </Link>
+
+                    {onLogout && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setIsMobileMenuOpen(false);
+                          onLogout();
+                        }}
+                        className="w-full py-2.5 px-3 rounded-2xl text-xs font-semibold text-red-500 hover:bg-red-50/50 flex items-center justify-center gap-2 transition border border-red-200/40"
+                      >
+                        <LogOut className="w-3.5 h-3.5" />
+                        <span>Sign Out</span>
+                      </button>
+                    )}
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 gap-2.5">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        onAuthNavigate ? onAuthNavigate() : navigate('/login');
+                      }}
+                      className={`py-2.5 px-4 rounded-full text-xs font-semibold text-center transition-colors cursor-pointer ${
+                        isTransparent
+                          ? 'bg-white/15 text-white hover:bg-white/25 border border-white/20'
+                          : 'bg-white border border-gray-200 text-gray-800 hover:bg-gray-50'
+                      }`}
+                    >
+                      Sign In
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        onAuthNavigate ? onAuthNavigate() : navigate('/register');
+                      }}
+                      className="liquid-cta-btn py-2.5 px-4 rounded-full text-xs font-semibold text-center cursor-pointer"
+                    >
+                      Get Started
+                    </button>
+                  </div>
+                )}
+              </div>
+            </div>
+          )}
         </div>
+      </header>
+
+      {/* ── Document Flow Spacer (Ensures page headings are never obscured by fixed navbar) ── */}
+      {!isTransparent && (
+        <div className="h-[74px] sm:h-[82px] w-full pointer-events-none shrink-0" aria-hidden="true" />
       )}
-    </header>
+    </>
   );
 };
 
