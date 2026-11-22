@@ -329,8 +329,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 placeholder="e.g. Signature Truffle Wagyu Burger"
                 className={`w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-all ${
                   errors.name
-                    ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20'
-                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
+                    ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20 text-gray-900 placeholder:text-gray-400'
+                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white text-gray-900 placeholder:text-gray-400'
                 }`}
               />
               {errors.name && (
@@ -373,8 +373,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 placeholder="0.00"
                 className={`w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-all ${
                   errors.price
-                    ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20'
-                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
+                    ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20 text-gray-900 placeholder:text-gray-400'
+                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white text-gray-900 placeholder:text-gray-400'
                 }`}
               />
               {errors.price && (
@@ -399,8 +399,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 placeholder="e.g. 15-20 min"
                 className={`w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-all ${
                   errors.preparationTime
-                    ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20'
-                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
+                    ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20 text-gray-900 placeholder:text-gray-400'
+                    : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white text-gray-900 placeholder:text-gray-400'
                 }`}
               />
               {errors.preparationTime && (
@@ -425,8 +425,8 @@ export const ProductModal: React.FC<ProductModalProps> = ({
               placeholder="Appetizing description highlighting artisanal ingredients, flavors, and allergens..."
               className={`w-full px-4 py-2.5 rounded-xl border text-sm outline-none transition-all resize-none ${
                 errors.description
-                  ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20'
-                  : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20'
+                  ? 'border-rose-300 ring-2 ring-rose-100 bg-rose-50/20 text-gray-900 placeholder:text-gray-400'
+                  : 'border-gray-200 focus:border-primary focus:ring-2 focus:ring-primary/20 bg-white text-gray-900 placeholder:text-gray-400'
               }`}
             />
             {errors.description && (
@@ -597,7 +597,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 placeholder="Size name (e.g. Large 14 inch)"
                 value={newSizeName}
                 onChange={(e) => setNewSizeName(e.target.value)}
-                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary"
+                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary bg-white text-gray-900 placeholder:text-gray-400"
               />
               <input
                 type="number"
@@ -608,7 +608,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 onChange={(e) =>
                   setNewSizePrice(e.target.value === '' ? '' : parseFloat(e.target.value))
                 }
-                className="w-24 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary"
+                className="w-24 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary bg-white text-gray-900 placeholder:text-gray-400"
               />
               <Button
                 type="button"
@@ -656,7 +656,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 placeholder="Extra name (e.g. Shaved Black Truffle)"
                 value={newExtraName}
                 onChange={(e) => setNewExtraName(e.target.value)}
-                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary"
+                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary bg-white text-gray-900 placeholder:text-gray-400"
               />
               <input
                 type="number"
@@ -667,7 +667,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 onChange={(e) =>
                   setNewExtraPrice(e.target.value === '' ? '' : parseFloat(e.target.value))
                 }
-                className="w-24 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary"
+                className="w-24 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary bg-white text-gray-900 placeholder:text-gray-400"
               />
               <Button
                 type="button"
@@ -714,7 +714,7 @@ export const ProductModal: React.FC<ProductModalProps> = ({
                 placeholder="Spice level (e.g. Mild, Hot Honey 🍯, Fiery Ghost Pepper 🔥)"
                 value={newSpiceLevel}
                 onChange={(e) => setNewSpiceLevel(e.target.value)}
-                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary"
+                className="flex-1 px-3 py-1.5 rounded-lg border border-gray-200 text-xs outline-none focus:border-primary bg-white text-gray-900 placeholder:text-gray-400"
               />
               <Button
                 type="button"

@@ -232,7 +232,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     value={profileName}
                     onChange={(e) => setProfileName(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -244,7 +244,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="email"
                     value={profileEmail}
                     onChange={(e) => setProfileEmail(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -256,7 +256,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     value={profileRole}
                     onChange={(e) => setProfileRole(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -268,7 +268,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     disabled
                     value="Full Read / Write / Kitchen Dispatch"
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-gray-50 text-gray-500"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm bg-gray-50 text-gray-500 shadow-xs"
                   />
                 </div>
               </div>
@@ -305,7 +305,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     value={storeName}
                     onChange={(e) => setStoreName(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -317,7 +317,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     value={storePhone}
                     onChange={(e) => setStorePhone(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -329,7 +329,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     value={openingHours}
                     onChange={(e) => setOpeningHours(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -341,7 +341,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="text"
                     value={closingHours}
                     onChange={(e) => setClosingHours(e.target.value)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -353,7 +353,7 @@ export const AdminSettingsPage: React.FC = () => {
                     type="number"
                     value={prepMinutes}
                     onChange={(e) => setPrepMinutes(parseInt(e.target.value) || 20)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
 
@@ -366,7 +366,7 @@ export const AdminSettingsPage: React.FC = () => {
                     step="0.5"
                     value={deliveryFee}
                     onChange={(e) => setDeliveryFee(parseFloat(e.target.value) || 0)}
-                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 text-sm focus:border-primary outline-none"
+                    className="w-full px-4 py-2.5 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-sm focus:border-primary focus:ring-2 focus:ring-primary/20 outline-none shadow-xs"
                   />
                 </div>
               </div>

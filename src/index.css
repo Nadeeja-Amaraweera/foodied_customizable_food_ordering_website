@@ -4,21 +4,24 @@
 @tailwind utilities;
 
 :root {
-  --forest-bg: #1B2819;
-  --forest-bg-secondary: #202F1D;
-  --forest-card: #293728;
-  --forest-elevated: #303D2B;
-  --forest-accent: #8BC849;
-  --forest-accent-secondary: #A0D65B;
-  --forest-text: #FFFFFF;
-  --forest-text-secondary: #C5CCBF;
-  --forest-text-muted: #929D91;
-  --forest-border: rgba(255, 255, 255, 0.12);
-  --forest-glow: rgba(139, 200, 73, 0.15);
+  --forest-bg: #0F1710;
+  --forest-bg-secondary: #162319;
+  --forest-card: #162319;
+  --forest-elevated: #1D2E21;
+  --forest-accent: #A3E635; /* lime-400 */
+  --forest-accent-secondary: #BEF264;
+  --forest-cream: #F7F4EB;
+  --forest-amber: #F59E0B;
+  --forest-text: #F7F4EB;
+  --forest-text-secondary: #D6D3D1; /* stone-300 */
+  --forest-text-muted: #A8A29E;      /* stone-400 */
+  --forest-border: rgba(255, 255, 255, 0.10);
+  --forest-border-hover: rgba(255, 255, 255, 0.20);
+  --forest-glow: rgba(163, 230, 53, 0.15);
 
   font-family: 'Inter', 'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #FFFFFF;
-  background-color: #1B2819;
+  color: #F7F4EB;
+  background-color: #0F1710;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   color-scheme: dark;
@@ -26,21 +29,21 @@
 
 html {
   scroll-behavior: smooth;
-  background-color: #1B2819;
+  background-color: #0F1710;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
-  background-color: #1B2819;
-  color: #FFFFFF;
+  background-color: #0F1710;
+  color: #F7F4EB;
   overflow-x: hidden;
 }
 
 ::selection {
-  background-color: #8BC849;
-  color: #1B2819;
+  background-color: #A3E635;
+  color: #0F1710;
 }
 
 /* Custom dark forest scrollbar */
@@ -49,15 +52,15 @@ body {
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #1B2819;
+  background: #0F1710;
 }
 ::-webkit-scrollbar-thumb {
-  background: #303D2B;
+  background: #1D2E21;
   border-radius: 4px;
   border: 1px solid rgba(255, 255, 255, 0.08);
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: #8BC849;
+  background: #A3E635;
 }
 
 button,
@@ -75,7 +78,7 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 2px solid #8BC849;
+  outline: 2px solid #A3E635;
   outline-offset: 2px;
 }
 
@@ -83,36 +86,39 @@ textarea:focus-visible {
 @layer components {
   /* Cards */
   .forest-card {
-    background-color: #293728;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #162319;
+    border: 1px solid rgba(255, 255, 255, 0.10);
     border-radius: 1.25rem;
-    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.35);
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(12px);
     transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
   }
   .forest-card:hover {
     transform: translateY(-2px);
-    border-color: rgba(139, 200, 73, 0.35);
-    box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.45), 0 0 20px rgba(139, 200, 73, 0.12);
+    border-color: rgba(255, 255, 255, 0.20);
+    background-color: rgba(255, 255, 255, 0.07);
+    box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.5), 0 0 20px rgba(163, 230, 53, 0.10);
   }
 
   /* Elevated surface */
   .forest-surface {
-    background-color: #303D2B;
-    border: 1px solid rgba(255, 255, 255, 0.12);
+    background-color: #162319;
+    border: 1px solid rgba(255, 255, 255, 0.10);
+    backdrop-filter: blur(12px);
   }
 
-  /* Primary Button */
+  /* Primary Button (strictly lime-400 for primary action buttons) */
   .forest-btn-primary {
-    background-color: #8BC849;
-    color: #1B2819;
-    font-weight: 700;
+    background-color: #A3E635;
+    color: #0c0a09; /* stone-950 */
+    font-weight: 600;
     border-radius: 9999px;
-    box-shadow: 0 4px 16px rgba(139, 200, 73, 0.25);
+    box-shadow: 0 4px 16px rgba(163, 230, 53, 0.25);
     transition: all 0.2s ease-in-out;
   }
   .forest-btn-primary:hover {
-    background-color: #A0D65B;
-    box-shadow: 0 6px 22px rgba(139, 200, 73, 0.38);
+    background-color: #BEF264;
+    box-shadow: 0 6px 22px rgba(163, 230, 53, 0.38);
     transform: translateY(-1px);
   }
   .forest-btn-primary:active {
@@ -121,39 +127,101 @@ textarea:focus-visible {
 
   /* Secondary Button */
   .forest-btn-secondary {
-    background-color: rgba(255, 255, 255, 0.06);
-    border: 1px solid rgba(255, 255, 255, 0.15);
-    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #F7F4EB;
     font-weight: 600;
     border-radius: 9999px;
     transition: all 0.2s ease-in-out;
   }
   .forest-btn-secondary:hover {
-    background-color: rgba(255, 255, 255, 0.12);
-    border-color: #8BC849;
-    color: #8BC849;
+    background-color: rgba(255, 255, 255, 0.08);
+    border-color: rgba(255, 255, 255, 0.20);
+    color: #F7F4EB;
     transform: translateY(-1px);
+  }
+
+  /* Subtle Outlined Badges & Tags */
+  .forest-badge {
+    border: 1px solid rgba(87, 83, 78, 0.4);
+    background-color: rgba(28, 25, 23, 0.3);
+    color: #D6D3D1;
+    font-size: 0.75rem;
+    font-weight: 500;
+    border-radius: 9999px;
   }
 
   /* Inputs & Forms */
   .forest-input {
-    background-color: #202F1D;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    color: #FFFFFF;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #F7F4EB;
     border-radius: 0.875rem;
     transition: all 0.2s ease;
   }
   .forest-input::placeholder {
-    color: #929D91;
+    color: #A8A29E;
   }
   .forest-input:focus {
-    border-color: #8BC849;
+    border-color: rgba(163, 230, 53, 0.6);
     outline: none;
-    box-shadow: 0 0 0 3px rgba(139, 200, 73, 0.2);
+    box-shadow: 0 0 0 3px rgba(163, 230, 53, 0.15);
   }
 
-  /* Subtle Green Ambient Glow utility */
-  .forest-glow-ambient {
-    background: radial-gradient(circle at 50% 50%, rgba(139, 200, 73, 0.12) 0%, transparent 70%);
+  /* Warm Food Ambient Glow utility */
+  .forest-glow-amber {
+    background: radial-gradient(circle at 50% 50%, rgba(245, 158, 11, 0.12) 0%, transparent 70%);
   }
 }
+
+/* ==========================================================================
+   Scoped Light Theme & Scrollbars for Admin Portal
+   ========================================================================== */
+body:has(.admin-layout),
+.admin-layout {
+  color-scheme: light;
+  background-color: #F8F9FC;
+}
+
+body:has(.admin-layout) {
+  scrollbar-color: #E2E8F0 #FFFFFF;
+}
+
+body:has(.admin-layout)::-webkit-scrollbar-track,
+.admin-layout::-webkit-scrollbar-track,
+.admin-layout *::-webkit-scrollbar-track {
+  background: #FFFFFF !important;
+}
+
+body:has(.admin-layout)::-webkit-scrollbar-thumb,
+.admin-layout::-webkit-scrollbar-thumb,
+.admin-layout *::-webkit-scrollbar-thumb {
+  background: #E2E8F0 !important;
+  border-radius: 9999px !important;
+  border: 2px solid #FFFFFF !important;
+}
+
+body:has(.admin-layout)::-webkit-scrollbar-thumb:hover,
+.admin-layout::-webkit-scrollbar-thumb:hover,
+.admin-layout *::-webkit-scrollbar-thumb:hover {
+  background: #CBD5E1 !important;
+}
+
+.admin-layout * {
+  scrollbar-width: thin;
+  scrollbar-color: #E2E8F0 #FFFFFF;
+}
+
+/* Ensure all Admin inputs, textareas, and selects default to crisp white with dark text */
+.admin-layout input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+.admin-layout textarea,
+.admin-layout select {
+  background-color: #FFFFFF !important;
+  color: #1F2937 !important;
+}
+
+.admin-layout input::placeholder,
+.admin-layout textarea::placeholder {
+  color: #9CA3AF !important;
+}
+

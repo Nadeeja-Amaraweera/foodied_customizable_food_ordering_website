@@ -101,20 +101,20 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
         <div>
-          <span className="text-xs font-bold uppercase tracking-wider text-[#8BC849] bg-[#293728] border border-white/12 px-3.5 py-1.5 rounded-full inline-block mb-3">
+          <span className="text-xs font-medium uppercase tracking-wider text-stone-300 border border-stone-600/40 bg-stone-900/30 px-3.5 py-1.5 rounded-full inline-block mb-3">
             Handcrafted Signature Menu
           </span>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white font-display">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-stone-100 font-display">
             Featured Favorites
           </h2>
-          <p className="text-sm sm:text-base text-[#C5CCBF] max-w-lg mt-2 leading-relaxed">
+          <p className="text-sm sm:text-base text-stone-300 max-w-lg mt-2 leading-relaxed">
             Prepared fresh to order by our kitchen team. Select any dish to customize portion sizes, toppings, and spice levels.
           </p>
         </div>
 
         <button
           onClick={() => navigate('/menu')}
-          className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-[#8BC849] text-white hover:text-[#8BC849] bg-white/5 font-bold text-xs sm:text-sm transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
+          className="self-start md:self-auto inline-flex items-center gap-2 px-5 py-2.5 rounded-full border border-white/20 hover:border-lime-400 text-stone-100 hover:text-lime-400 bg-white/5 font-semibold text-xs sm:text-sm transition-all duration-200 cursor-pointer shadow-sm hover:shadow-md"
         >
           <span>View Full Menu</span>
           <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -132,13 +132,13 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
           return (
             <div
               key={id}
-              className="bg-[#293728] rounded-3xl p-5 shadow-[0_8px_30px_rgba(0,0,0,0.35)] hover:shadow-[0_16px_40px_rgba(0,0,0,0.5),0_0_20px_rgba(139,200,73,0.12)] border border-white/12 hover:border-[#8BC849]/40 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
+              className="bg-[#162319] hover:bg-white/[0.07] backdrop-blur-md rounded-3xl p-5 shadow-lg shadow-black/30 border border-white/10 hover:border-white/20 transition-all duration-300 flex flex-col justify-between group hover:-translate-y-1"
             >
               <div>
                 {/* Image Container with Badges */}
                 <div
                   onClick={() => handleCustomize(item)}
-                  className="relative w-full h-52 rounded-2xl overflow-hidden bg-[#202F1D] cursor-pointer"
+                  className="relative w-full h-52 rounded-2xl overflow-hidden bg-[#0F1710] cursor-pointer"
                 >
                   <img
                     src={item.image}
@@ -147,13 +147,13 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                   />
                   {/* Category Pill */}
-                  <span className="absolute top-3 left-3 bg-[#202F1D]/90 backdrop-blur-md text-white text-[11px] font-bold px-2.5 py-1 rounded-full border border-white/15 shadow-sm">
+                  <span className="absolute top-3 left-3 bg-[#0F1710]/90 backdrop-blur-md text-stone-200 text-[11px] font-medium px-2.5 py-1 rounded-full border border-white/15 shadow-sm">
                     {item.category || 'Special'}
                   </span>
 
                   {/* Preparation Time Pill */}
-                  <span className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md text-white text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
-                    <Clock className="w-3 h-3 text-[#8BC849]" />
+                  <span className="absolute bottom-3 left-3 bg-black/70 backdrop-blur-md text-stone-200 text-[11px] font-medium px-2.5 py-1 rounded-full flex items-center gap-1 shadow-sm">
+                    <Clock className="w-3 h-3 text-amber-400" />
                     {prepTime}
                   </span>
                 </div>
@@ -163,18 +163,18 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                   <div className="flex items-start justify-between gap-2">
                     <h3
                       onClick={() => handleCustomize(item)}
-                      className="font-black text-lg text-white line-clamp-1 group-hover:text-[#8BC849] transition-colors cursor-pointer"
+                      className="font-bold text-lg text-stone-100 line-clamp-2 min-h-[2.5rem] group-hover:text-amber-400 transition-colors cursor-pointer"
                     >
                       {item.name}
                     </h3>
                   </div>
 
-                  <p className="text-xs text-[#929D91] line-clamp-2 leading-relaxed">
+                  <p className="text-xs text-stone-300 line-clamp-2 leading-relaxed">
                     {item.description}
                   </p>
 
                   {/* Customization Hints */}
-                  <div className="pt-1 flex items-center gap-2 text-[11px] text-[#8BC849] font-semibold">
+                  <div className="pt-1 flex items-center gap-2 text-[11px] text-amber-400 font-semibold">
                     <Sliders className="w-3 h-3" />
                     <span>
                       {hasSizes ? 'Multiple Sizes' : 'Custom Options'} Available
@@ -186,8 +186,8 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
               {/* Price & Actions */}
               <div className="pt-5 mt-4 border-t border-white/10 flex items-center justify-between gap-2">
                 <div>
-                  <span className="text-[10px] uppercase font-bold text-[#929D91] block leading-tight">Price</span>
-                  <span className="text-xl font-black text-white">
+                  <span className="text-[10px] uppercase font-bold text-stone-400 block leading-tight">Price</span>
+                  <span className="text-xl font-bold text-stone-100">
                     ${Number(item.price).toFixed(2)}
                   </span>
                 </div>
@@ -201,21 +201,22 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
                       title="Quick Add to Cart"
                       className={`w-9 h-9 rounded-full flex items-center justify-center transition-all duration-200 cursor-pointer ${
                         isAdded
-                          ? 'bg-[#8BC849] text-[#1B2819]'
-                          : 'bg-white/10 hover:bg-white/20 text-white'
+                          ? 'bg-emerald-500 text-stone-950 shadow-md shadow-emerald-500/20'
+                          : 'bg-white/[0.06] hover:bg-white/[0.12] text-stone-200 border border-white/10 hover:border-white/20'
                       }`}
                     >
-                      {isAdded ? <Check className="w-4 h-4 stroke-[3]" /> : <Plus className="w-4 h-4 stroke-[2.5]" />}
+                      {isAdded ? <Check className="w-4 h-4 stroke-[3]" /> : <Plus className="w-4 h-4" />}
                     </button>
                   )}
 
-                  {/* Primary Customize / Buy Now Button */}
+                  {/* Primary CTA button: vibrant lime strictly for primary action */}
                   <button
                     type="button"
                     onClick={(e) => handleCustomize(item, e)}
-                    className="px-4 py-2 rounded-full bg-[#8BC849] hover:bg-[#A0D65B] text-[#1B2819] text-xs font-bold transition shadow-sm hover:shadow-md cursor-pointer flex items-center gap-1.5"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-lime-400 hover:bg-lime-300 active:scale-[0.98] text-stone-950 font-semibold text-xs shadow-md shadow-lime-400/20 transition cursor-pointer"
                   >
-                    <span>Buy Now</span>
+                    <span>Customize</span>
+                    <ArrowRight className="w-3.5 h-3.5" />
                   </button>
                 </div>
               </div>

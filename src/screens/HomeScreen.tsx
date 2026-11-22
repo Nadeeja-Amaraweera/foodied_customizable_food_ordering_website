@@ -172,11 +172,11 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#1B2819] text-white font-sans relative overflow-x-hidden selection:bg-[#8BC849] selection:text-[#1B2819]">
+    <div className="min-h-screen bg-[#0F1710] text-stone-100 font-sans relative overflow-x-hidden selection:bg-lime-400 selection:text-stone-950">
       <FloatingDishClone clone={floatingClone} />
 
-      {/* Subtle Forest Green Ambient Lighting */}
-      <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#8BC849]/10 blur-[130px] pointer-events-none -z-10" />
+      {/* Subtle Warm Amber Ambient Lighting */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-amber-500/08 blur-[130px] pointer-events-none -z-10" />
       {/* Warm Ambient Food Showcase Lighting (#FFF7ED at 12% opacity) */}
       <div
         className="absolute top-12 right-0 sm:right-12 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] rounded-full pointer-events-none -z-10"
@@ -185,8 +185,8 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           filter: 'blur(110px)',
         }}
       />
-      <div className="absolute top-[45%] -left-32 w-[500px] h-[500px] rounded-full bg-[#8BC849]/08 blur-[140px] pointer-events-none -z-10" />
-      <div className="absolute bottom-[10%] right-[-100px] w-[550px] h-[550px] rounded-full bg-[#8BC849]/08 blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute top-[45%] -left-32 w-[500px] h-[500px] rounded-full bg-lime-500/05 blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-[10%] right-[-100px] w-[550px] h-[550px] rounded-full bg-amber-500/05 blur-[140px] pointer-events-none -z-10" />
 
       {/* Top Organic Deep Forest Green Background Curve */}
       <svg

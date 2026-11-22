@@ -173,10 +173,10 @@ export const MenuPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#1B2819] text-white font-sans relative overflow-x-hidden selection:bg-[#8BC849] selection:text-[#1B2819]">
+    <div className="min-h-screen bg-[#0F1710] text-stone-100 font-sans relative overflow-x-hidden selection:bg-lime-400 selection:text-stone-950">
       {/* Ambient background glow */}
-      <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-[#8BC849]/10 rounded-full blur-[140px] pointer-events-none z-0" />
-      <div className="absolute top-[40%] left-[-100px] w-[450px] h-[450px] bg-[#8BC849]/06 rounded-full blur-[160px] pointer-events-none z-0" />
+      <div className="absolute top-0 right-0 w-[500px] h-[400px] bg-amber-500/08 rounded-full blur-[140px] pointer-events-none z-0" />
+      <div className="absolute top-[40%] left-[-100px] w-[450px] h-[450px] bg-lime-500/05 rounded-full blur-[160px] pointer-events-none z-0" />
 
       <StoreToast message={toastMessage} />
 

@@ -17,9 +17,9 @@ export const StarRating: React.FC<StarRatingProps> = ({
 }) => (
   <div className={className}>
     {[...Array(5)].map((_, i) => (
-      <Star key={i} className={`${size} fill-[#FBBF24] text-[#FBBF24]`} />
+      <Star key={i} className={`${size} fill-amber-400 text-amber-400`} />
     ))}
-    <span className={`${textSize} text-gray-400 ml-1`}>({reviews})</span>
+    <span className={`${textSize} text-stone-300 ml-1 font-medium`}>({reviews})</span>
   </div>
 );
 

@@ -235,10 +235,10 @@ export const MyAccountPage: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#1B2819] text-white font-sans relative overflow-x-hidden selection:bg-[#8BC849] selection:text-[#1B2819]">
+    <div className="min-h-screen bg-[#0F1710] text-stone-100 font-sans relative overflow-x-hidden selection:bg-lime-400 selection:text-stone-950">
       {/* Ambient background lighting */}
-      <div className="absolute top-0 right-0 w-[550px] h-[450px] bg-[#8BC849]/10 rounded-full blur-[140px] pointer-events-none z-0" />
-      <div className="absolute top-[40%] left-[-100px] w-[500px] h-[500px] bg-[#8BC849]/07 rounded-full blur-[160px] pointer-events-none z-0" />
+      <div className="absolute top-0 right-0 w-[550px] h-[450px] bg-amber-500/08 rounded-full blur-[140px] pointer-events-none z-0" />
+      <div className="absolute top-[40%] left-[-100px] w-[500px] h-[500px] bg-lime-500/05 rounded-full blur-[160px] pointer-events-none z-0" />
 
       {/* Botanical Margin Accents */}
       <div className="absolute top-28 -right-8 pointer-events-none opacity-40 hidden lg:block animate-float-slow">
@@ -628,10 +628,10 @@ export const MyAccountPage: React.FC = () => {
                         </div>
 
                         <div className="text-left sm:text-right">
-                          <span className="text-[10px] uppercase font-bold text-[#929D91] block tracking-wider">
+                          <span className="text-[10px] uppercase font-bold text-stone-400 block tracking-wider">
                             Total Order Amount
                           </span>
-                          <span className="text-xl sm:text-2xl font-black text-[#8BC849]">
+                          <span className="text-xl sm:text-2xl font-bold text-stone-100">
                             ${Number(order.totalAmount || 0).toFixed(2)}
                           </span>
                         </div>
@@ -641,10 +641,10 @@ export const MyAccountPage: React.FC = () => {
                       {!isCancelled ? (
                         <div className="py-4 border-b border-white/08">
                           <div className="grid grid-cols-4 gap-2 text-center relative">
-                            {/* Track Connector Lines */}
-                            <div className="absolute top-3 left-[12%] right-[12%] h-0.5 bg-white/10 -z-0" />
+                            {/* Track Connector Lines with visible borders */}
+                            <div className="absolute top-3 left-[12%] right-[12%] h-1 bg-stone-800 border-t border-stone-600/60 -z-0" />
                             <div
-                              className="absolute top-3 left-[12%] h-0.5 bg-[#8BD448] transition-all duration-500 -z-0"
+                              className="absolute top-3 left-[12%] h-1 bg-lime-400 transition-all duration-500 -z-0"
                               style={{
                                 width: `${(Math.min(currentStep, 3) / 3) * 76}%`,
                               }}
@@ -655,13 +655,13 @@ export const MyAccountPage: React.FC = () => {
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition ${
                                   currentStep >= 0
-                                    ? 'bg-[#8BC849] text-[#1B2819] shadow-xs'
-                                    : 'bg-[#202F1D] text-[#929D91] border border-white/15'
+                                    ? 'bg-lime-400 text-stone-950 shadow-xs'
+                                    : 'bg-stone-800 text-stone-400 border border-stone-600'
                                 }`}
                               >
                                 <Check className="w-3 h-3 stroke-[3]" />
                               </span>
-                              <span className="text-[11px] font-bold text-white mt-1.5">Placed</span>
+                              <span className="text-[11px] font-bold text-stone-100 mt-1.5">Placed</span>
                             </div>
 
                             {/* Step 2: Confirmed */}
@@ -669,8 +669,8 @@ export const MyAccountPage: React.FC = () => {
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition ${
                                   currentStep >= 1
-                                    ? 'bg-[#8BC849] text-[#1B2819] shadow-xs'
-                                    : 'bg-[#202F1D] text-[#929D91] border border-white/15'
+                                    ? 'bg-lime-400 text-stone-950 shadow-xs'
+                                    : 'bg-stone-800 text-stone-400 border border-stone-600'
                                 }`}
                               >
                                 {currentStep >= 1 ? (
@@ -681,7 +681,7 @@ export const MyAccountPage: React.FC = () => {
                               </span>
                               <span
                                 className={`text-[11px] font-bold mt-1.5 ${
-                                  currentStep >= 1 ? 'text-white' : 'text-[#929D91]'
+                                  currentStep >= 1 ? 'text-stone-100' : 'text-stone-400'
                                 }`}
                               >
                                 Confirmed
@@ -693,19 +693,19 @@ export const MyAccountPage: React.FC = () => {
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition ${
                                   currentStep >= 2
-                                    ? 'bg-[#8BC849] text-[#1B2819] shadow-xs'
-                                    : 'bg-[#202F1D] text-[#929D91] border border-white/15'
+                                    ? 'bg-lime-400 text-stone-950 shadow-xs'
+                                    : 'bg-stone-800 text-stone-400 border border-stone-600'
                                 }`}
                               >
                                 {currentStep >= 2 ? (
-                                  <Flame className="w-3 h-3 text-[#1B2819]" />
+                                  <Flame className="w-3 h-3 text-stone-950" />
                                 ) : (
                                   '3'
                                 )}
                               </span>
                               <span
                                 className={`text-[11px] font-bold mt-1.5 ${
-                                  currentStep >= 2 ? 'text-[#8BC849]' : 'text-[#929D91]'
+                                  currentStep >= 2 ? 'text-amber-400' : 'text-stone-400'
                                 }`}
                               >
                                 In Kitchen
@@ -717,19 +717,19 @@ export const MyAccountPage: React.FC = () => {
                               <span
                                 className={`w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-bold transition ${
                                   currentStep >= 3
-                                    ? 'bg-[#8BC849] text-[#1B2819] shadow-xs'
-                                    : 'bg-[#202F1D] text-[#929D91] border border-white/15'
+                                    ? 'bg-lime-400 text-stone-950 shadow-xs'
+                                    : 'bg-stone-800 text-stone-400 border border-stone-600'
                                 }`}
                               >
                                 {currentStep >= 3 ? (
-                                  <PackageCheck className="w-3 h-3 text-[#1B2819]" />
+                                  <PackageCheck className="w-3 h-3 text-stone-950" />
                                 ) : (
                                   '4'
                                 )}
                               </span>
                               <span
                                 className={`text-[11px] font-bold mt-1.5 ${
-                                  currentStep >= 3 ? 'text-white' : 'text-[#929D91]'
+                                  currentStep >= 3 ? 'text-stone-100' : 'text-stone-400'
                                 }`}
                               >
                                 Delivered

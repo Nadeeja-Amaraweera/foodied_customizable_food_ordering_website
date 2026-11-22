@@ -19,7 +19,7 @@ export const AdminLayout: React.FC<AdminLayoutProps> = ({
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
 
   return (
-    <div className="min-h-screen bg-[#F8F9FC] text-[#2D2D2D] flex flex-col lg:flex-row antialiased">
+    <div className="admin-layout min-h-screen bg-[#F8F9FC] text-[#2D2D2D] flex flex-col lg:flex-row antialiased">
       {/* Sidebar */}
       <Sidebar
         isOpenMobile={isMobileSidebarOpen}

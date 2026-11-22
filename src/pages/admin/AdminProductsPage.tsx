@@ -268,19 +268,21 @@ export const AdminProductsPage: React.FC = () => {
             </div>
 
             {/* Search Input */}
-            <div className="relative w-full lg:w-72">
+            <div className="relative w-full lg:w-80">
               <Search className="w-4 h-4 absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
               <input
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 placeholder="Search products..."
-                className="w-full pl-10 pr-8 py-2 rounded-xl border border-gray-200 text-xs sm:text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                className="w-full pl-10 pr-9 py-2 rounded-xl border border-gray-200 bg-white text-gray-900 placeholder:text-gray-400 text-xs sm:text-sm outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all shadow-xs"
               />
               {searchQuery && (
                 <button
+                  type="button"
                   onClick={() => setSearchQuery('')}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 text-xs font-bold"
+                  title="Clear search"
+                  className="absolute right-2.5 top-1/2 -translate-y-1/2 w-5 h-5 rounded-md bg-white hover:bg-gray-100 text-gray-400 hover:text-gray-700 text-xs font-bold border border-gray-200 shadow-xs flex items-center justify-center transition-colors"
                 >
                   ✕
                 </button>
@@ -340,6 +342,7 @@ export const AdminProductsPage: React.FC = () => {
                 variant="outline"
                 size="sm"
                 onClick={() => setSearchQuery('')}
+                className="bg-white text-gray-700 border-gray-200 hover:bg-gray-50 shadow-xs"
               >
                 Clear Search
               </Button>
