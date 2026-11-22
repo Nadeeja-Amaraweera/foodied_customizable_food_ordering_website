@@ -7,7 +7,7 @@ import {
   RotateCcw,
   Sparkles,
   AlertCircle,
-  RefreshCw
+  RefreshCw,
 } from 'lucide-react';
 import { chatApi, ChatMessagePayload } from '../../services/chatApi';
 
@@ -41,7 +41,7 @@ export const PizzaSliceIcon: React.FC<{ className?: string }> = ({ className = '
     <path
       d="M8.5 12.5C18.5 6 29.5 6 39.5 12.5C40.8 13.3 40.5 15.3 39 15.8L24.8 41.5C24.4 42.2 23.6 42.2 23.2 41.5L9 15.8C7.5 15.3 7.2 13.3 8.5 12.5Z"
       fill="url(#pizzaCrustGrad)"
-      stroke="#D97706"
+      stroke="#8BC849"
       strokeWidth="1.5"
       strokeLinejoin="round"
     />
@@ -53,7 +53,7 @@ export const PizzaSliceIcon: React.FC<{ className?: string }> = ({ className = '
     {/* Melted Cheese Drip Edge */}
     <path
       d="M11 15C14 17 17 14 20 16C23 18 25 15 28 17C31 19 34 16 37 15"
-      stroke="#F59E0B"
+      stroke="#A0D65B"
       strokeWidth="1.5"
       strokeLinecap="round"
     />
@@ -68,11 +68,11 @@ export const PizzaSliceIcon: React.FC<{ className?: string }> = ({ className = '
     {/* Basil Leaf Garnish */}
     <path
       d="M26 16C28 15 30 17 29 19C27 19 25 18 26 16Z"
-      fill="#65A30D"
+      fill="#8BC849"
     />
     <path
       d="M16 23C18 22 19 24 18 26C16 26 15 25 16 23Z"
-      fill="#84CC16"
+      fill="#A0D65B"
     />
     <defs>
       <linearGradient id="pizzaCrustGrad" x1="8" y1="8" x2="40" y2="42" gradientUnits="userSpaceOnUse">
@@ -108,7 +108,7 @@ export const FormattedMessage: React.FC<{ text: string }> = ({ text }) => {
             {parts.map((part, partIdx) => {
               if (part.startsWith('**') && part.endsWith('**')) {
                 return (
-                  <strong key={partIdx} className="font-extrabold text-[#111111]">
+                  <strong key={partIdx} className="font-extrabold text-white">
                     {part.slice(2, -2)}
                   </strong>
                 );
@@ -266,7 +266,7 @@ export const PizzaChatbot: React.FC = () => {
             onClick={() => setIsOpen(true)}
             aria-label="Open Foodied AI Chatbot"
             title="Chat with Foodied AI Assistant"
-            className="relative group w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#7CB342] via-[#8BC34A] to-[#A4D670] shadow-[0_10px_28px_rgba(139,195,74,0.45)] hover:shadow-[0_16px_36px_rgba(139,195,74,0.6)] flex items-center justify-center text-white cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 border-2 border-white/90"
+            className="relative group w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-gradient-to-tr from-[#202F1D] via-[#293728] to-[#303D2B] shadow-[0_10px_28px_rgba(0,0,0,0.5)] hover:shadow-[0_16px_36px_rgba(139,200,73,0.3)] flex items-center justify-center text-white cursor-pointer transition-all duration-300 hover:scale-110 active:scale-95 border-2 border-[#8BC849]/60"
           >
             {/* Pizza Slice Icon with gentle float */}
             <div className="animate-pizza-float transition-transform duration-300 group-hover:rotate-12">
@@ -275,13 +275,13 @@ export const PizzaChatbot: React.FC = () => {
 
             {/* Glowing Online Status Indicator Badge */}
             <span className="absolute -top-0.5 -right-0.5 flex h-4 w-4">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
-              <span className="relative inline-flex rounded-full h-4 w-4 bg-emerald-500 border-2 border-white shadow-xs" />
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8BC849] opacity-75" />
+              <span className="relative inline-flex rounded-full h-4 w-4 bg-[#8BC849] border-2 border-[#1B2819] shadow-xs" />
             </span>
 
             {/* Hover Tooltip (Desktop) */}
-            <span className="hidden sm:group-hover:inline-flex items-center gap-1.5 absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-gray-900/90 backdrop-blur-xs text-white text-xs font-semibold px-3 py-1.5 rounded-xl whitespace-nowrap shadow-lg transition-opacity pointer-events-none">
-              <Sparkles className="w-3.5 h-3.5 text-amber-300" />
+            <span className="hidden sm:group-hover:inline-flex items-center gap-1.5 absolute right-full mr-3 top-1/2 -translate-y-1/2 bg-[#202F1D] border border-white/12 text-white text-xs font-semibold px-3 py-1.5 rounded-xl whitespace-nowrap shadow-xl transition-opacity pointer-events-none">
+              <Sparkles className="w-3.5 h-3.5 text-[#8BC849]" />
               <span>Ask Foodied AI</span>
             </span>
           </button>
@@ -293,7 +293,7 @@ export const PizzaChatbot: React.FC = () => {
         <div
           role="dialog"
           aria-label="Foodied AI Assistant Chat"
-          className="fixed z-50 flex flex-col bg-white overflow-hidden shadow-[0_20px_60px_-15px_rgba(0,0,0,0.22)] border border-[#8BC34A]/25 transition-all duration-200
+          className="fixed z-50 flex flex-col bg-[#202F1D] overflow-hidden shadow-[0_20px_60px_-15px_rgba(0,0,0,0.6)] border border-white/15 transition-all duration-200
             /* Mobile Viewport Dimensions: Full-width comfortable card */
             inset-x-3 bottom-3 top-14 rounded-3xl
             /* Tablet & Desktop Viewport: Elegant floating card above launcher */
@@ -301,10 +301,10 @@ export const PizzaChatbot: React.FC = () => {
             animate-in fade-in zoom-in-95 duration-200"
         >
           {/* Header Strip: Branding, Title, Online Status & Controls */}
-          <div className="bg-gradient-to-r from-[#558B2F] via-[#7CB342] to-[#8BC34A] text-white p-3.5 sm:p-4 px-4 sm:px-5 flex items-center justify-between shadow-xs select-none shrink-0">
+          <div className="bg-gradient-to-r from-[#202F1D] via-[#293728] to-[#303D2B] text-white p-3.5 sm:p-4 px-4 sm:px-5 flex items-center justify-between border-b border-white/10 select-none shrink-0">
             <div className="flex items-center gap-2.5 sm:gap-3 min-w-0">
               {/* Pizza Avatar Icon */}
-              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-white/20 backdrop-blur-md flex items-center justify-center border border-white/25 shadow-inner shrink-0">
+              <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-2xl bg-[#1B2819] flex items-center justify-center border border-white/15 shadow-inner shrink-0">
                 <PizzaSliceIcon className="w-6 h-6 sm:w-6.5 sm:h-6.5 drop-shadow-sm" />
               </div>
 
@@ -314,12 +314,12 @@ export const PizzaChatbot: React.FC = () => {
                   <h3 className="font-extrabold text-sm sm:text-base text-white tracking-tight leading-tight truncate">
                     Foodied AI Assistant
                   </h3>
-                  <span className="flex items-center gap-1 text-[10px] font-bold bg-white/20 backdrop-blur-xs px-2 py-0.5 rounded-full text-emerald-100 border border-white/20 shrink-0">
-                    <span className="w-1.5 h-1.5 rounded-full bg-emerald-300 animate-pulse" />
+                  <span className="flex items-center gap-1 text-[10px] font-bold bg-[#8BC849]/20 backdrop-blur-xs px-2 py-0.5 rounded-full text-[#8BC849] border border-[#8BC849]/30 shrink-0">
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8BC849] animate-pulse" />
                     <span>Online</span>
                   </span>
                 </div>
-                <p className="text-[11px] text-white/90 truncate mt-0.5 font-medium">
+                <p className="text-[11px] text-[#C5CCBF] truncate mt-0.5 font-medium">
                   Here to help with your food journey.
                 </p>
               </div>
@@ -360,7 +360,7 @@ export const PizzaChatbot: React.FC = () => {
           </div>
 
           {/* Chat Body: Messages & Quick Suggestions */}
-          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-gradient-to-b from-[#FAFDF7] via-white to-[#FAFDF7]">
+          <div className="flex-1 overflow-y-auto p-4 sm:p-5 space-y-4 bg-[#1B2819]">
             {messages.map((msg) => {
               const isUser = msg.role === 'user';
               return (
@@ -371,7 +371,7 @@ export const PizzaChatbot: React.FC = () => {
                   <div className="flex items-end gap-2 max-w-[90%]">
                     {/* AI Avatar */}
                     {!isUser && (
-                      <div className="w-7 h-7 rounded-full bg-[#E5F0DA] border border-[#C5E1A5] flex items-center justify-center shrink-0 mb-1">
+                      <div className="w-7 h-7 rounded-full bg-[#202F1D] border border-white/12 flex items-center justify-center shrink-0 mb-1 text-[#8BC849]">
                         <PizzaSliceIcon className="w-4 h-4" />
                       </div>
                     )}
@@ -380,8 +380,8 @@ export const PizzaChatbot: React.FC = () => {
                     <div
                       className={`px-4 py-2.5 sm:py-3 rounded-2xl ${
                         isUser
-                          ? 'bg-gradient-to-r from-[#7CB342] to-[#8BC34A] text-white rounded-br-xs shadow-xs'
-                          : 'bg-white border border-[#E5F0DA] text-[#1A1A1A] rounded-tl-xs shadow-[0_2px_8px_rgba(0,0,0,0.03)]'
+                          ? 'bg-[#8BC849] text-[#1B2819] font-medium rounded-br-xs shadow-md'
+                          : 'bg-[#293728] border border-white/12 text-white rounded-tl-xs shadow-[0_2px_8px_rgba(0,0,0,0.2)]'
                       }`}
                     >
                       <FormattedMessage text={msg.text} />
@@ -389,7 +389,7 @@ export const PizzaChatbot: React.FC = () => {
                   </div>
 
                   {/* Timestamp */}
-                  <span className="text-[10px] text-gray-400 mt-1 px-1">
+                  <span className="text-[10px] text-[#929D91] mt-1 px-1">
                     {msg.timestamp}
                   </span>
                 </div>
@@ -399,17 +399,17 @@ export const PizzaChatbot: React.FC = () => {
             {/* AI Typing / Loading State */}
             {isLoading && (
               <div className="flex items-end gap-2 max-w-[85%] animate-in fade-in duration-200">
-                <div className="w-7 h-7 rounded-full bg-[#E5F0DA] border border-[#C5E1A5] flex items-center justify-center shrink-0 mb-1">
+                <div className="w-7 h-7 rounded-full bg-[#202F1D] border border-white/12 flex items-center justify-center shrink-0 mb-1 text-[#8BC849]">
                   <PizzaSliceIcon className="w-4 h-4 animate-spin" />
                 </div>
-                <div className="bg-white border border-[#E5F0DA] px-4 py-2.5 rounded-2xl rounded-tl-xs shadow-xs flex items-center gap-2">
-                  <span className="text-xs font-semibold text-[#558B2F]">
+                <div className="bg-[#293728] border border-white/12 px-4 py-2.5 rounded-2xl rounded-tl-xs shadow-md flex items-center gap-2">
+                  <span className="text-xs font-semibold text-[#8BC849]">
                     Chef is thinking
                   </span>
                   <div className="flex items-center gap-1">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#8BC34A] animate-bounce [animation-delay:-0.3s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#8BC34A] animate-bounce [animation-delay:-0.15s]" />
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#8BC34A] animate-bounce" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8BC849] animate-bounce [animation-delay:-0.3s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8BC849] animate-bounce [animation-delay:-0.15s]" />
+                    <span className="w-1.5 h-1.5 rounded-full bg-[#8BC849] animate-bounce" />
                   </div>
                 </div>
               </div>
@@ -417,9 +417,9 @@ export const PizzaChatbot: React.FC = () => {
 
             {/* Error Retry Notice */}
             {hasError && (
-              <div className="p-3 rounded-2xl bg-rose-50 border border-rose-200 text-rose-800 text-xs flex items-center justify-between gap-2">
+              <div className="p-3 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-300 text-xs flex items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                  <AlertCircle className="w-4 h-4 text-rose-500 shrink-0" />
+                  <AlertCircle className="w-4 h-4 text-rose-400 shrink-0" />
                   <span>Connection issue. Would you like to retry?</span>
                 </div>
                 <button
@@ -439,7 +439,7 @@ export const PizzaChatbot: React.FC = () => {
             {/* Suggested Quick Questions (Shown initially or after clearing) */}
             {messages.length <= 2 && (
               <div className="pt-2 space-y-2">
-                <p className="text-[11px] font-bold text-gray-400 uppercase tracking-wider">
+                <p className="text-[11px] font-bold text-[#929D91] uppercase tracking-wider">
                   Suggested Questions:
                 </p>
                 <div className="flex flex-wrap gap-1.5">
@@ -449,7 +449,7 @@ export const PizzaChatbot: React.FC = () => {
                       type="button"
                       onClick={() => handleQuickQuestion(question)}
                       disabled={isLoading}
-                      className="text-left text-xs bg-white hover:bg-[#F4F9EE] hover:text-[#558B2F] border border-gray-200 hover:border-[#8BC34A] text-gray-700 font-medium px-3 py-1.5 rounded-full shadow-2xs transition active:scale-95 cursor-pointer disabled:opacity-50"
+                      className="text-left text-xs bg-[#293728] hover:bg-[#303D2B] hover:text-white border border-white/12 hover:border-[#8BC849]/40 text-[#C5CCBF] font-medium px-3 py-1.5 rounded-full shadow-2xs transition active:scale-95 cursor-pointer disabled:opacity-50"
                     >
                       {question}
                     </button>
@@ -462,13 +462,13 @@ export const PizzaChatbot: React.FC = () => {
           </div>
 
           {/* Input Area */}
-          <div className="p-3 sm:p-4 bg-white border-t border-gray-100 shrink-0">
+          <div className="p-3 sm:p-4 bg-[#202F1D] border-t border-white/10 shrink-0">
             <form
               onSubmit={(e) => {
                 e.preventDefault();
                 handleSend();
               }}
-              className="flex items-center gap-2 bg-[#F8F9FA] rounded-full p-1.5 pl-4 border border-gray-200 focus-within:border-[#8BC34A] focus-within:ring-2 focus-within:ring-[#8BC34A]/20 transition-all"
+              className="flex items-center gap-2 bg-[#293728] rounded-full p-1.5 pl-4 border border-white/12 focus-within:border-[#8BC849] focus-within:ring-2 focus-within:ring-[#8BC849]/20 transition-all"
             >
               <textarea
                 ref={inputRef}
@@ -476,21 +476,21 @@ export const PizzaChatbot: React.FC = () => {
                 value={inputValue}
                 onChange={(e) => setInputValue(e.target.value)}
                 onKeyDown={handleKeyDown}
-                placeholder="Ask about pizzas, ingredients, toppings..."
+                placeholder="Ask about dishes, ingredients, customization..."
                 disabled={isLoading}
-                className="flex-1 bg-transparent resize-none text-xs sm:text-sm text-gray-800 placeholder-gray-400 focus:outline-none max-h-24 py-1 leading-normal"
+                className="flex-1 bg-transparent resize-none text-xs sm:text-sm text-white placeholder-[#929D91] focus:outline-none max-h-24 py-1 leading-normal"
               />
 
               <button
                 type="submit"
                 disabled={!inputValue.trim() || isLoading}
                 aria-label="Send message"
-                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#8BC34A] hover:bg-[#7CB342] text-white flex items-center justify-center transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-[#8BC34A]/25 shrink-0 cursor-pointer"
+                className="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-[#8BC849] hover:bg-[#A0D65B] text-[#1B2819] flex items-center justify-center transition active:scale-95 disabled:opacity-40 disabled:cursor-not-allowed shadow-md shadow-[#8BC849]/25 shrink-0 cursor-pointer font-bold"
               >
                 <Send className="w-4 h-4 -translate-x-0.2" />
               </button>
             </form>
-            <p className="text-[10px] text-gray-400 text-center mt-1.5">
+            <p className="text-[10px] text-[#929D91] text-center mt-1.5">
               Powered by Google Gemini • Press Enter to send
             </p>
           </div>
@@ -501,4 +501,3 @@ export const PizzaChatbot: React.FC = () => {
 };
 
 export default PizzaChatbot;
-

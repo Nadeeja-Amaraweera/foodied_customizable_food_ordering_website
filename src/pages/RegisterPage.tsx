@@ -243,10 +243,10 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
   });
 
   return (
-    <div className="min-h-screen w-full bg-[#141519] flex flex-col lg:flex-row antialiased selection:bg-[#F66C01] selection:text-white">
+    <div className="min-h-screen w-full bg-[#1B2819] flex flex-col lg:flex-row antialiased selection:bg-[#8BC849] selection:text-[#1B2819]">
       {/* ── Left Side: Visual Brand Canvas (Desktop Split Screen) ── */}
       <div
-        className="relative w-full lg:w-[50%] xl:w-[52%] min-h-[360px] sm:min-h-[440px] lg:min-h-screen flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden bg-[#141519] select-none"
+        className="relative w-full lg:w-[50%] xl:w-[52%] min-h-[360px] sm:min-h-[440px] lg:min-h-screen flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden bg-[#152013] select-none"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
@@ -266,9 +266,9 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                 className="w-full h-full object-cover transform scale-100 transition-transform duration-[6000ms] ease-out will-change-transform"
                 loading={index === 0 ? 'eager' : 'lazy'}
               />
-              {/* Deep charcoal cinematic vignette gradients for perfect typography legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141519] via-[#141519]/70 to-[#141519]/40 pointer-events-none" />
-              <div className="absolute inset-0 bg-radial-[circle_at_center,_transparent_0%,_rgba(20,21,25,0.6)_100%] pointer-events-none" />
+              {/* Deep forest cinematic vignette gradients for perfect typography legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1B2819] via-[#1B2819]/70 to-[#1B2819]/40 pointer-events-none" />
+              <div className="absolute inset-0 bg-radial-[circle_at_center,_transparent_0%,_rgba(27,40,25,0.6)_100%] pointer-events-none" />
             </div>
           );
         })}
@@ -278,15 +278,15 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
           <button
             type="button"
             onClick={handleBackHome}
-            className="group inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white bg-black/40 hover:bg-black/60 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/10 transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
+            className="group inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white bg-[#1B2819]/60 hover:bg-[#1B2819]/80 backdrop-blur-md px-3.5 py-1.5 sm:px-4 sm:py-2 rounded-full border border-white/12 transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
           >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-[#F66C01]" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-[#8BC849]" />
             <span>Back to Foodied</span>
           </button>
 
           {/* Exact Brand Label: FOODIED · JOIN THE EXPERIENCE */}
           <div className="inline-flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[10px] sm:text-[11px] font-medium text-white/90">
-            <span className="w-2 h-2 rounded-full bg-[#F66C01] animate-pulse shrink-0" />
+            <span className="w-2 h-2 rounded-full bg-[#8BC849] animate-pulse shrink-0" />
             <span>FOODIED · JOIN THE EXPERIENCE</span>
           </div>
         </div>
@@ -294,7 +294,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
         {/* Center / Lower Third: Main Headline & Subtitle */}
         <div className="relative z-10 max-w-xl my-auto pt-10 pb-6 lg:py-0">
           {/* Tag Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F66C01]/20 border border-[#F66C01]/30 backdrop-blur-md mb-4 text-[#F66C01] text-xs font-bold tracking-wide uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8BC849]/20 border border-[#8BC849]/30 backdrop-blur-md mb-4 text-[#8BC849] text-xs font-bold tracking-wide uppercase">
             <ChefHat className="w-3.5 h-3.5" />
             <span>{SLIDES[currentSlide].tag}</span>
           </div>
@@ -312,19 +312,19 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
           {/* Key Value Proposition Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/15">
             <div className="flex items-center gap-2 text-white/90 text-xs font-semibold">
-              <span className="w-6 h-6 rounded-full bg-[#F66C01]/20 flex items-center justify-center text-[#F66C01] shrink-0">
-                <Star className="w-3.5 h-3.5 fill-[#F66C01]" />
+              <span className="w-6 h-6 rounded-full bg-[#8BC849]/20 flex items-center justify-center text-[#8BC849] shrink-0">
+                <Star className="w-3.5 h-3.5 fill-[#8BC849]" />
               </span>
               <span>4.9★ Top Rated</span>
             </div>
             <div className="flex items-center gap-2 text-white/90 text-xs font-semibold">
-              <span className="w-6 h-6 rounded-full bg-[#F66C01]/20 flex items-center justify-center text-[#F66C01] shrink-0">
+              <span className="w-6 h-6 rounded-full bg-[#8BC849]/20 flex items-center justify-center text-[#8BC849] shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />
               </span>
               <span>100% Fresh Daily</span>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-white/90 text-xs font-semibold">
-              <span className="w-6 h-6 rounded-full bg-[#F66C01]/20 flex items-center justify-center text-[#F66C01] shrink-0">
+              <span className="w-6 h-6 rounded-full bg-[#8BC849]/20 flex items-center justify-center text-[#8BC849] shrink-0">
                 <ShieldCheck className="w-3.5 h-3.5" />
               </span>
               <span>Secure Ordering</span>
@@ -344,7 +344,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                 aria-label={`Go to slide ${index + 1}`}
                 className={`transition-all duration-300 rounded-full cursor-pointer focus:outline-none ${
                   isActive
-                    ? 'w-8 h-2 bg-[#F66C01] shadow-sm shadow-[#F66C01]/50'
+                    ? 'w-8 h-2 bg-[#8BC849] shadow-sm shadow-[#8BC849]/50'
                     : 'w-2 h-2 bg-white/40 hover:bg-white/70'
                 }`}
               />
@@ -353,23 +353,23 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
         </div>
       </div>
 
-      {/* ── Right Side: Premium Warm White Registration Form Canvas ── */}
-      <div className="w-full lg:w-[50%] xl:w-[48%] bg-[#FAF9F6] flex flex-col justify-between p-6 sm:p-10 lg:p-16 min-h-full">
+      {/* ── Right Side: Dark Forest Registration Form Canvas ── */}
+      <div className="w-full lg:w-[50%] xl:w-[48%] bg-[#202F1D] flex flex-col justify-between p-6 sm:p-10 lg:p-16 min-h-full">
         {/* Top Brand Indicator for Desktop & Mobile */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 sm:mb-10">
           <div className="flex items-center gap-2">
-            <span className="text-2xl font-black tracking-tight text-[#141519] flex items-center">
+            <span className="text-2xl font-black tracking-tight text-white flex items-center">
               FOODIED
-              <span className="inline-block w-2 h-2 rounded-full bg-[#F66C01] ml-1 mb-0.5" />
+              <span className="inline-block w-2 h-2 rounded-full bg-[#8BC849] ml-1 mb-0.5" />
             </span>
           </div>
 
-          <div className="text-xs text-gray-500 font-medium">
+          <div className="text-xs text-[#C5CCBF] font-medium">
             <span>Already have an account?</span>{' '}
             <button
               type="button"
               onClick={handleLoginClick}
-              className="text-[#F66C01] font-bold hover:text-[#E05D00] transition-colors ml-1 cursor-pointer hover:underline"
+              className="text-[#8BC849] font-bold hover:text-[#A0D65B] transition-colors ml-1 cursor-pointer hover:underline"
             >
               Sign in
             </button>
@@ -380,14 +380,14 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
         <div className="w-full max-w-[420px] mx-auto my-auto">
           {/* Form Heading & Description Requested */}
           <div className="mb-7">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F66C01]/10 text-[#F66C01] text-xs font-bold tracking-wide mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8BC849]/15 text-[#8BC849] text-xs font-bold tracking-wide mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Join the Foodied Family</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141519] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Create your account
             </h2>
-            <p className="text-sm text-gray-500 font-normal mt-1.5 leading-relaxed">
+            <p className="text-sm text-[#C5CCBF] font-normal mt-1.5 leading-relaxed">
               Join Foodied and discover a world of flavour.
             </p>
           </div>
@@ -396,9 +396,9 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
           {errors.general && (
             <div
               role="alert"
-              className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-[13px] text-red-700 flex items-start gap-2.5 animate-in fade-in duration-200"
+              className="mb-5 p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-xs sm:text-[13px] text-red-400 flex items-start gap-2.5 animate-in fade-in duration-200"
             >
-              <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center shrink-0 mt-0.5 text-red-600 font-bold text-xs">
+              <div className="w-4 h-4 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 mt-0.5 text-red-400 font-bold text-xs">
                 !
               </div>
               <div className="flex-1 font-medium">{errors.general}</div>
@@ -411,12 +411,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
             <div>
               <label
                 htmlFor="name-input"
-                className="block text-xs font-semibold text-gray-700 mb-1.5"
+                className="block text-xs font-semibold text-[#C5CCBF] mb-1.5"
               >
                 Full Name
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#929D91]">
                   <User className="w-4 h-4" />
                 </div>
                 <input
@@ -430,15 +430,15 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   placeholder="e.g. Nadeeja Amaraweera"
                   autoComplete="name"
                   disabled={isLoading}
-                  className={`w-full h-11 pl-10 pr-4 rounded-xl border text-sm text-gray-900 placeholder-gray-400 bg-white transition-all duration-150 focus:outline-none ${
+                  className={`w-full h-11 pl-10 pr-4 rounded-xl border text-sm text-white placeholder-[#929D91] bg-[#293728] transition-all duration-150 focus:outline-none ${
                     errors.name
-                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 bg-red-50/20'
-                      : 'border-gray-200 hover:border-gray-300 focus:border-[#F66C01] focus:ring-2 focus:ring-[#F66C01]/15'
-                  } disabled:bg-gray-100 disabled:cursor-not-allowed`}
+                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-400/20 bg-red-950/20'
+                      : 'border-white/12 hover:border-white/25 focus:border-[#8BC849] focus:ring-2 focus:ring-[#8BC849]/20'
+                  } disabled:bg-[#202F1D] disabled:cursor-not-allowed`}
                 />
               </div>
               {errors.name && (
-                <p className="text-xs text-red-500 mt-1 font-medium pl-1">{errors.name}</p>
+                <p className="text-xs text-red-400 mt-1 font-medium pl-1">{errors.name}</p>
               )}
             </div>
 
@@ -446,12 +446,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
             <div>
               <label
                 htmlFor="email-input"
-                className="block text-xs font-semibold text-gray-700 mb-1.5"
+                className="block text-xs font-semibold text-[#C5CCBF] mb-1.5"
               >
                 Email Address
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#929D91]">
                   <Mail className="w-4 h-4" />
                 </div>
                 <input
@@ -465,15 +465,15 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   placeholder="name@example.com"
                   autoComplete="email"
                   disabled={isLoading}
-                  className={`w-full h-11 pl-10 pr-4 rounded-xl border text-sm text-gray-900 placeholder-gray-400 bg-white transition-all duration-150 focus:outline-none ${
+                  className={`w-full h-11 pl-10 pr-4 rounded-xl border text-sm text-white placeholder-[#929D91] bg-[#293728] transition-all duration-150 focus:outline-none ${
                     errors.email
-                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 bg-red-50/20'
-                      : 'border-gray-200 hover:border-gray-300 focus:border-[#F66C01] focus:ring-2 focus:ring-[#F66C01]/15'
-                  } disabled:bg-gray-100 disabled:cursor-not-allowed`}
+                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-400/20 bg-red-950/20'
+                      : 'border-white/12 hover:border-white/25 focus:border-[#8BC849] focus:ring-2 focus:ring-[#8BC849]/20'
+                  } disabled:bg-[#202F1D] disabled:cursor-not-allowed`}
                 />
               </div>
               {errors.email && (
-                <p className="text-xs text-red-500 mt-1 font-medium pl-1">{errors.email}</p>
+                <p className="text-xs text-red-400 mt-1 font-medium pl-1">{errors.email}</p>
               )}
             </div>
 
@@ -482,14 +482,14 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="password-input"
-                  className="block text-xs font-semibold text-gray-700"
+                  className="block text-xs font-semibold text-[#C5CCBF]"
                 >
                   Password
                 </label>
-                <span className="text-[11px] text-gray-400">Min. 6 characters</span>
+                <span className="text-[11px] text-[#929D91]">Min. 6 characters</span>
               </div>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#929D91]">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -503,18 +503,18 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
                   placeholder="Create a secure password"
                   autoComplete="new-password"
                   disabled={isLoading}
-                  className={`w-full h-11 pl-10 pr-11 rounded-xl border text-sm text-gray-900 placeholder-gray-400 bg-white transition-all duration-150 focus:outline-none ${
+                  className={`w-full h-11 pl-10 pr-11 rounded-xl border text-sm text-white placeholder-[#929D91] bg-[#293728] transition-all duration-150 focus:outline-none ${
                     errors.password
-                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100 bg-red-50/20'
-                      : 'border-gray-200 hover:border-gray-300 focus:border-[#F66C01] focus:ring-2 focus:ring-[#F66C01]/15'
-                  } disabled:bg-gray-100 disabled:cursor-not-allowed`}
+                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-400/20 bg-red-950/20'
+                      : 'border-white/12 hover:border-white/25 focus:border-[#8BC849] focus:ring-2 focus:ring-[#8BC849]/20'
+                  } disabled:bg-[#202F1D] disabled:cursor-not-allowed`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   tabIndex={-1}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600 transition-colors cursor-pointer"
+                  className="absolute inset-y-0 right-0 pr-3.5 flex items-center text-[#929D91] hover:text-white transition-colors cursor-pointer"
                 >
                   {showPassword ? (
                     <EyeOff className="w-4 h-4" />
@@ -528,12 +528,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               {password.length > 0 && (
                 <div className="mt-1.5 flex items-center gap-1.5 text-[11px]">
                   {password.length >= 6 ? (
-                    <span className="text-emerald-600 flex items-center gap-1 font-medium">
-                      <Check className="w-3 h-3 text-emerald-500" />
+                    <span className="text-[#8BC849] flex items-center gap-1 font-medium">
+                      <Check className="w-3 h-3 text-[#8BC849]" />
                       Password meets minimum length
                     </span>
                   ) : (
-                    <span className="text-amber-600 font-medium">
+                    <span className="text-amber-400 font-medium">
                       {6 - password.length} more characters needed
                     </span>
                   )}
@@ -541,7 +541,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               )}
 
               {errors.password && (
-                <p className="text-xs text-red-500 mt-1 font-medium pl-1">{errors.password}</p>
+                <p className="text-xs text-red-400 mt-1 font-medium pl-1">{errors.password}</p>
               )}
             </div>
 
@@ -550,11 +550,11 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-11 rounded-xl bg-[#F66C01] hover:bg-[#E05D00] active:scale-[0.99] text-white text-sm font-bold transition-all duration-150 shadow-md shadow-[#F66C01]/25 hover:shadow-lg hover:shadow-[#F66C01]/30 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full h-11 rounded-xl bg-[#8BC849] hover:bg-[#A0D65B] active:scale-[0.99] text-[#1B2819] text-sm font-bold transition-all duration-150 shadow-md shadow-[#8BC849]/25 hover:shadow-lg hover:shadow-[#8BC849]/30 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#1B2819]" />
                     <span>Creating account...</span>
                   </>
                 ) : (
@@ -570,10 +570,10 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
           {/* Social Sign Up Divider */}
           <div className="relative my-6">
             <div className="absolute inset-0 flex items-center">
-              <div className="w-full border-t border-gray-200" />
+              <div className="w-full border-t border-white/12" />
             </div>
             <div className="relative flex justify-center text-xs">
-              <span className="px-3 bg-[#FAF9F6] text-gray-400 font-medium">
+              <span className="px-3 bg-[#202F1D] text-[#929D91] font-medium">
                 or sign up with
               </span>
             </div>
@@ -584,7 +584,7 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
             type="button"
             onClick={() => handleGoogleSignup()}
             disabled={isLoading}
-            className="w-full h-11 rounded-xl border border-gray-200 hover:border-gray-300 bg-white hover:bg-gray-50 active:scale-[0.99] text-gray-700 text-xs sm:text-sm font-semibold transition-all duration-150 shadow-xs flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+            className="w-full h-11 rounded-xl border border-white/12 hover:border-white/25 bg-[#293728] hover:bg-[#303D2B] active:scale-[0.99] text-white text-xs sm:text-sm font-semibold transition-all duration-150 shadow-xs flex items-center justify-center gap-3 disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
           >
             <svg className="w-4 h-4" viewBox="0 0 24 24">
               <path
@@ -608,12 +608,12 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
           </button>
 
           {/* Already have an account? Sign in */}
-          <div className="pt-6 text-center text-xs text-gray-500 font-medium">
+          <div className="pt-6 text-center text-xs text-[#C5CCBF] font-medium">
             <span>Already have an account?</span>{' '}
             <button
               type="button"
               onClick={handleLoginClick}
-              className="text-[#F66C01] font-bold hover:text-[#E05D00] transition-colors ml-1 cursor-pointer hover:underline"
+              className="text-[#8BC849] font-bold hover:text-[#A0D65B] transition-colors ml-1 cursor-pointer hover:underline"
             >
               Sign in
             </button>
@@ -622,10 +622,10 @@ export const RegisterPage: React.FC<RegisterPageProps> = ({
 
         {/* Footer Terms & Privacy Policy */}
         <div className="pt-8 text-center">
-          <p className="text-[11px] text-gray-400">
+          <p className="text-[11px] text-[#929D91]">
             By signing up, you agree to Foodied's{' '}
-            <span className="text-gray-600 hover:underline cursor-pointer">Terms of Service</span> and{' '}
-            <span className="text-gray-600 hover:underline cursor-pointer">Privacy Policy</span>.
+            <span className="text-[#C5CCBF] hover:underline cursor-pointer">Terms of Service</span> and{' '}
+            <span className="text-[#C5CCBF] hover:underline cursor-pointer">Privacy Policy</span>.
           </p>
         </div>
       </div>

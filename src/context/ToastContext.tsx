@@ -50,34 +50,34 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-xl shadow-soft-lg border backdrop-blur-md transition-all duration-300 animate-in slide-in-from-right-4 fade-in ${
+            className={`pointer-events-auto flex items-start gap-3 p-4 rounded-2xl shadow-2xl border backdrop-blur-md transition-all duration-300 animate-in slide-in-from-right-4 fade-in bg-[#293728]/95 text-white ${
               toast.type === 'success'
-                ? 'bg-white/95 border-emerald-500/30 text-gray-800'
+                ? 'border-[#8BC849]/40'
                 : toast.type === 'error'
-                ? 'bg-white/95 border-rose-500/30 text-gray-800'
+                ? 'border-rose-500/40'
                 : toast.type === 'warning'
-                ? 'bg-white/95 border-amber-500/30 text-gray-800'
-                : 'bg-white/95 border-cyan-500/30 text-gray-800'
+                ? 'border-amber-500/40'
+                : 'border-cyan-500/40'
             }`}
           >
             <div className="shrink-0 mt-0.5">
               {toast.type === 'success' && (
-                <div className="w-8 h-8 rounded-full bg-emerald-100 flex items-center justify-center text-emerald-600">
+                <div className="w-8 h-8 rounded-full bg-[#8BC849]/20 flex items-center justify-center text-[#8BC849]">
                   <CheckCircle2 className="w-5 h-5" />
                 </div>
               )}
               {toast.type === 'error' && (
-                <div className="w-8 h-8 rounded-full bg-rose-100 flex items-center justify-center text-rose-600">
+                <div className="w-8 h-8 rounded-full bg-rose-500/20 flex items-center justify-center text-rose-400">
                   <AlertCircle className="w-5 h-5" />
                 </div>
               )}
               {toast.type === 'warning' && (
-                <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+                <div className="w-8 h-8 rounded-full bg-amber-500/20 flex items-center justify-center text-amber-400">
                   <AlertTriangle className="w-5 h-5" />
                 </div>
               )}
               {toast.type === 'info' && (
-                <div className="w-8 h-8 rounded-full bg-cyan-100 flex items-center justify-center text-cyan-600">
+                <div className="w-8 h-8 rounded-full bg-cyan-500/20 flex items-center justify-center text-cyan-400">
                   <Info className="w-5 h-5" />
                 </div>
               )}
@@ -85,18 +85,18 @@ export const ToastProvider: React.FC<{ children: ReactNode }> = ({ children }) =
 
             <div className="flex-1 min-w-0 pr-1">
               {toast.title && (
-                <p className="font-semibold text-sm text-gray-900 leading-tight mb-0.5">
+                <p className="font-semibold text-sm text-white leading-tight mb-0.5">
                   {toast.title}
                 </p>
               )}
-              <p className="text-xs sm:text-sm text-gray-600 leading-relaxed font-normal">
+              <p className="text-xs sm:text-sm text-[#C5CCBF] leading-relaxed font-normal">
                 {toast.message}
               </p>
             </div>
 
             <button
               onClick={() => removeToast(toast.id)}
-              className="shrink-0 text-gray-400 hover:text-gray-600 p-1 rounded-lg hover:bg-gray-100 transition-colors"
+              className="shrink-0 text-[#929D91] hover:text-white p-1 rounded-lg hover:bg-white/10 transition-colors cursor-pointer"
               aria-label="Close"
             >
               <X className="w-4 h-4" />
@@ -115,4 +115,3 @@ export const useToast = () => {
   }
   return context;
 };
-

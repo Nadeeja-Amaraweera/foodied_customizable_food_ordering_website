@@ -4,21 +4,60 @@
 @tailwind utilities;
 
 :root {
-  font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-  color: #1a1a1a;
-  background: #fafdf7;
+  --forest-bg: #1B2819;
+  --forest-bg-secondary: #202F1D;
+  --forest-card: #293728;
+  --forest-elevated: #303D2B;
+  --forest-accent: #8BC849;
+  --forest-accent-secondary: #A0D65B;
+  --forest-text: #FFFFFF;
+  --forest-text-secondary: #C5CCBF;
+  --forest-text-muted: #929D91;
+  --forest-border: rgba(255, 255, 255, 0.12);
+  --forest-glow: rgba(139, 200, 73, 0.15);
+
+  font-family: 'Inter', 'Poppins', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: #FFFFFF;
+  background-color: #1B2819;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
+  color-scheme: dark;
 }
 
 html {
   scroll-behavior: smooth;
+  background-color: #1B2819;
 }
 
 body {
   margin: 0;
   min-width: 320px;
   min-height: 100vh;
+  background-color: #1B2819;
+  color: #FFFFFF;
+  overflow-x: hidden;
+}
+
+::selection {
+  background-color: #8BC849;
+  color: #1B2819;
+}
+
+/* Custom dark forest scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #1B2819;
+}
+::-webkit-scrollbar-thumb {
+  background: #303D2B;
+  border-radius: 4px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #8BC849;
 }
 
 button,
@@ -36,6 +75,85 @@ button:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible {
-  outline: 3px solid rgba(139, 195, 74, 0.6);
+  outline: 2px solid #8BC849;
   outline-offset: 2px;
+}
+
+/* Reusable Theme Component Classes */
+@layer components {
+  /* Cards */
+  .forest-card {
+    background-color: #293728;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.35);
+    transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+  .forest-card:hover {
+    transform: translateY(-2px);
+    border-color: rgba(139, 200, 73, 0.35);
+    box-shadow: 0 16px 36px -4px rgba(0, 0, 0, 0.45), 0 0 20px rgba(139, 200, 73, 0.12);
+  }
+
+  /* Elevated surface */
+  .forest-surface {
+    background-color: #303D2B;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+  }
+
+  /* Primary Button */
+  .forest-btn-primary {
+    background-color: #8BC849;
+    color: #1B2819;
+    font-weight: 700;
+    border-radius: 9999px;
+    box-shadow: 0 4px 16px rgba(139, 200, 73, 0.25);
+    transition: all 0.2s ease-in-out;
+  }
+  .forest-btn-primary:hover {
+    background-color: #A0D65B;
+    box-shadow: 0 6px 22px rgba(139, 200, 73, 0.38);
+    transform: translateY(-1px);
+  }
+  .forest-btn-primary:active {
+    transform: translateY(0);
+  }
+
+  /* Secondary Button */
+  .forest-btn-secondary {
+    background-color: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #FFFFFF;
+    font-weight: 600;
+    border-radius: 9999px;
+    transition: all 0.2s ease-in-out;
+  }
+  .forest-btn-secondary:hover {
+    background-color: rgba(255, 255, 255, 0.12);
+    border-color: #8BC849;
+    color: #8BC849;
+    transform: translateY(-1px);
+  }
+
+  /* Inputs & Forms */
+  .forest-input {
+    background-color: #202F1D;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    color: #FFFFFF;
+    border-radius: 0.875rem;
+    transition: all 0.2s ease;
+  }
+  .forest-input::placeholder {
+    color: #929D91;
+  }
+  .forest-input:focus {
+    border-color: #8BC849;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(139, 200, 73, 0.2);
+  }
+
+  /* Subtle Green Ambient Glow utility */
+  .forest-glow-ambient {
+    background: radial-gradient(circle at 50% 50%, rgba(139, 200, 73, 0.12) 0%, transparent 70%);
+  }
 }

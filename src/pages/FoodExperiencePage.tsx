@@ -127,7 +127,7 @@ const CSS = `
   min-height: 100dvh;
   margin: 0;
   padding: 0;
-  background: #0c0a09;
+  background: #1B2819;
   position: relative;
   overflow-x: clip;
 }
@@ -149,7 +149,7 @@ const CSS = `
   display: flex;
   justify-content: center;
   align-items: center;
-  background: #0c0a09;
+  background: #1B2819;
 }
 
 .exp-canvas {
@@ -599,7 +599,7 @@ function BurgerScrollExperience() {
             }}
           >
             A JOURNEY OF<br />
-            <span style={{ color: '#8BC34A' }}>FLAVOUR</span>
+            <span style={{ color: '#8BC849' }}>FLAVOUR</span>
           </h1>
           <p
             style={{
@@ -622,8 +622,8 @@ function BurgerScrollExperience() {
               gap: 10,
               padding: 'clamp(14px, 2vh, 18px) clamp(32px, 4vw, 44px)',
               borderRadius: 999,
-              background: '#FFFFFF',
-              color: '#1a1a1a',
+              background: '#8BC849',
+              color: '#1B2819',
               fontWeight: 800,
               fontSize: 'clamp(0.85rem, 1.8vw, 1.05rem)',
               letterSpacing: '0.04em',
@@ -636,15 +636,15 @@ function BurgerScrollExperience() {
             onMouseEnter={(e) => {
               const btn = e.currentTarget as HTMLButtonElement;
               btn.style.transform = 'scale(1.05)';
-              btn.style.background = '#8BC34A';
-              btn.style.color = '#FFFFFF';
-              btn.style.boxShadow = '0 12px 36px rgba(139,195,74,0.4)';
+              btn.style.background = '#A0D65B';
+              btn.style.color = '#1B2819';
+              btn.style.boxShadow = '0 12px 36px rgba(139,200,73,0.4)';
             }}
             onMouseLeave={(e) => {
               const btn = e.currentTarget as HTMLButtonElement;
               btn.style.transform = 'scale(1)';
-              btn.style.background = '#FFFFFF';
-              btn.style.color = '#1a1a1a';
+              btn.style.background = '#8BC849';
+              btn.style.color = '#1B2819';
               btn.style.boxShadow = '0 8px 30px rgba(0,0,0,0.5)';
             }}
           >
@@ -697,10 +697,10 @@ function BurgerScrollExperience() {
             <div
               key={currentStage.id}
               style={{
-                background: 'rgba(12, 10, 9, 0.75)',
-                backdropFilter: 'blur(14px)',
-                WebkitBackdropFilter: 'blur(14px)',
-                border: '1px solid rgba(255, 255, 255, 0.12)',
+                background: 'rgba(32, 47, 29, 0.88)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                border: '1px solid rgba(255, 255, 255, 0.15)',
                 borderRadius: 20,
                 padding: 'clamp(16px, 2.5vw, 24px) clamp(18px, 3vw, 28px)',
                 boxShadow: '0 20px 45px rgba(0, 0, 0, 0.65)',
@@ -714,13 +714,13 @@ function BurgerScrollExperience() {
                     width: 8,
                     height: 8,
                     borderRadius: '50%',
-                    background: '#8BC34A',
-                    boxShadow: '0 0 10px #8BC34A',
+                    background: '#8BC849',
+                    boxShadow: '0 0 10px #8BC849',
                   }}
                 />
                 <span
                   style={{
-                    color: '#8BC34A',
+                    color: '#8BC849',
                     fontSize: 'clamp(0.72rem, 1.2vw, 0.82rem)',
                     fontWeight: 800,
                     letterSpacing: '0.22em',
@@ -745,7 +745,7 @@ function BurgerScrollExperience() {
               </h3>
               <p
                 style={{
-                  color: 'rgba(255, 255, 255, 0.86)',
+                  color: '#C5CCBF',
                   fontSize: 'clamp(0.82rem, 1.3vw, 0.98rem)',
                   lineHeight: 1.55,
                   margin: 0,
@@ -790,12 +790,12 @@ export function FoodExperiencePage() {
       {/* ── Section 3: Final CTA Section (Preserved & Visually Consistent) ── */}
       <section
         style={{
-          background: '#0c0a09',
+          background: '#1B2819',
           padding: 'clamp(80px, 12vw, 140px) 24px',
           textAlign: 'center',
           position: 'relative',
           overflow: 'hidden',
-          borderTop: '1px solid rgba(255, 255, 255, 0.08)',
+          borderTop: '1px solid rgba(255, 255, 255, 0.12)',
         }}
       >
         {/* Subtle radial lime glow */}
@@ -808,7 +808,7 @@ export function FoodExperiencePage() {
             width: '70vw',
             height: '70vw',
             borderRadius: '50%',
-            background: 'radial-gradient(circle, rgba(139,195,74,0.14) 0%, transparent 65%)',
+            background: 'radial-gradient(circle, rgba(139,200,73,0.15) 0%, transparent 65%)',
             pointerEvents: 'none',
           }}
           aria-hidden="true"
@@ -816,7 +816,7 @@ export function FoodExperiencePage() {
         <div style={{ position: 'relative', zIndex: 2, maxWidth: 640, margin: '0 auto' }}>
           <p
             style={{
-              color: '#8BC34A',
+              color: '#8BC849',
               fontSize: 'clamp(0.75rem, 1.3vw, 0.85rem)',
               fontWeight: 800,
               letterSpacing: '0.25em',
@@ -828,7 +828,7 @@ export function FoodExperiencePage() {
           </p>
           <h2
             style={{
-              color: '#FAFDF7',
+              color: '#FFFFFF',
               fontSize: 'clamp(2.2rem, 5vw, 3.8rem)',
               fontWeight: 900,
               lineHeight: 1.1,
@@ -840,7 +840,7 @@ export function FoodExperiencePage() {
           </h2>
           <p
             style={{
-              color: 'rgba(250,253,247,0.75)',
+              color: '#C5CCBF',
               fontSize: 'clamp(1rem, 2vw, 1.2rem)',
               fontWeight: 400,
               lineHeight: 1.65,
@@ -854,26 +854,26 @@ export function FoodExperiencePage() {
             style={{
               padding: '18px 48px',
               borderRadius: 999,
-              background: '#8BC34A',
-              color: '#fff',
+              background: '#8BC849',
+              color: '#1B2819',
               fontWeight: 800,
               fontSize: 'clamp(0.95rem, 1.8vw, 1.1rem)',
               border: 'none',
               cursor: 'pointer',
-              boxShadow: '0 10px 35px rgba(139,195,74,0.35)',
+              boxShadow: '0 10px 35px rgba(139,200,73,0.25)',
               transition: 'transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease',
             }}
             onMouseEnter={(e) => {
               const btn = e.currentTarget as HTMLButtonElement;
               btn.style.transform = 'scale(1.05)';
-              btn.style.background = '#7CB342';
-              btn.style.boxShadow = '0 14px 44px rgba(139,195,74,0.45)';
+              btn.style.background = '#A0D65B';
+              btn.style.boxShadow = '0 14px 44px rgba(139,200,73,0.35)';
             }}
             onMouseLeave={(e) => {
               const btn = e.currentTarget as HTMLButtonElement;
               btn.style.transform = 'scale(1)';
-              btn.style.background = '#8BC34A';
-              btn.style.boxShadow = '0 10px 35px rgba(139,195,74,0.35)';
+              btn.style.background = '#8BC849';
+              btn.style.boxShadow = '0 10px 35px rgba(139,200,73,0.25)';
             }}
           >
             Explore Our Menu

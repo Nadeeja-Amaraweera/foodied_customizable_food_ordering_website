@@ -1,6 +1,15 @@
 import React, { useState, useEffect } from 'react';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
-import { Search, ShoppingBag, Menu, X, LogOut, ArrowRight, Utensils, Sparkles } from 'lucide-react';
+import {
+  Search,
+  ShoppingBag,
+  Menu,
+  X,
+  LogOut,
+  Utensils,
+  Sparkles,
+  ArrowRight
+} from 'lucide-react';
 import { User } from '../../types';
 
 export interface HeaderProps {
@@ -9,8 +18,10 @@ export interface HeaderProps {
   cartTotalCount?: number;
   currentUser?: User | null;
   transparent?: boolean;
+  searchPlaceholder?: string;
   onSearchToggle?: () => void;
-  onSearchChange?: (value: string) => void;
+  onSearchChange?: (val: string) => void;
+  onSearchSubmit?: (e: React.FormEvent) => void;
   onCartOpen?: () => void;
   onLogout?: () => void;
   onAuthNavigate?: () => void;
@@ -105,91 +116,104 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <>
-      {/* ── Component-Specific Liquid Glass CSS ── */}
+      {/* ── Component-Specific Liquid Glass CSS (Forest Theme) ── */}
       <style>{`
         .liquid-glass-bar {
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.60) 100%);
-          backdrop-filter: blur(20px) saturate(190%);
-          -webkit-backdrop-filter: blur(20px) saturate(190%);
-          border: 1px solid rgba(255, 255, 255, 0.85);
+          background: linear-gradient(180deg, rgba(32, 47, 29, 0.88) 0%, rgba(27, 40, 25, 0.78) 100%);
+          backdrop-filter: blur(20px) saturate(180%);
+          -webkit-backdrop-filter: blur(20px) saturate(180%);
+          border: 1px solid rgba(255, 255, 255, 0.14);
           box-shadow: 
-            0 20px 45px -15px rgba(0, 0, 0, 0.07),
-            0 6px 16px -4px rgba(0, 0, 0, 0.03),
-            inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.95),
-            inset 0 -1px 2px 0 rgba(0, 0, 0, 0.02);
+            0 20px 45px -15px rgba(0, 0, 0, 0.5),
+            0 6px 16px -4px rgba(0, 0, 0, 0.3),
+            inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.28),
+            inset 0 -1px 2px 0 rgba(0, 0, 0, 0.3);
         }
 
         .liquid-glass-bar-dark {
-          background: linear-gradient(180deg, rgba(28, 29, 34, 0.80) 0%, rgba(16, 17, 21, 0.65) 100%);
+          background: linear-gradient(180deg, rgba(22, 33, 20, 0.92) 0%, rgba(16, 24, 15, 0.85) 100%);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.20);
+          border: 1px solid rgba(255, 255, 255, 0.16);
           box-shadow: 
-            0 20px 45px -15px rgba(0, 0, 0, 0.45),
-            0 6px 16px -4px rgba(0, 0, 0, 0.30),
-            inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.35),
-            inset 0 -1px 2px 0 rgba(0, 0, 0, 0.25);
+            0 20px 45px -15px rgba(0, 0, 0, 0.6),
+            0 6px 16px -4px rgba(0, 0, 0, 0.4),
+            inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.35),
+            inset 0 -1px 2px 0 rgba(0, 0, 0, 0.35);
         }
 
         .liquid-glass-icon-btn {
-          background: rgba(255, 255, 255, 0.65);
-          border: 1px solid rgba(255, 255, 255, 0.85);
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          color: #FFFFFF;
           box-shadow: 
-            0 2px 8px -1px rgba(0, 0, 0, 0.05),
-            inset 0 1px 1px 0 rgba(255, 255, 255, 0.9);
+            0 2px 8px -1px rgba(0, 0, 0, 0.25),
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
+          transition: all 0.2s ease;
         }
         .liquid-glass-icon-btn:hover {
-          background: rgba(255, 255, 255, 0.95);
+          background: rgba(139, 200, 73, 0.2);
+          border-color: rgba(139, 200, 73, 0.5);
+          color: #8BC849;
+          transform: translateY(-1px);
         }
 
         .liquid-glass-icon-btn-dark {
-          background: rgba(255, 255, 255, 0.12);
-          border: 1px solid rgba(255, 255, 255, 0.22);
+          background: rgba(255, 255, 255, 0.08);
+          border: 1px solid rgba(255, 255, 255, 0.14);
+          color: #FFFFFF;
           box-shadow: 
             0 2px 8px -1px rgba(0, 0, 0, 0.30),
-            inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.2);
           backdrop-filter: blur(12px);
           -webkit-backdrop-filter: blur(12px);
+          transition: all 0.2s ease;
         }
         .liquid-glass-icon-btn-dark:hover {
-          background: rgba(255, 255, 255, 0.22);
+          background: rgba(139, 200, 73, 0.22);
+          border-color: #8BC849;
+          color: #8BC849;
+          transform: translateY(-1px);
         }
 
         .liquid-cta-btn {
-          background: #111215;
-          color: #ffffff;
-          border: 1px solid rgba(255, 255, 255, 0.12);
+          background: #8BC849;
+          color: #1B2819;
+          font-weight: 700;
+          border: 1px solid rgba(255, 255, 255, 0.2);
           box-shadow: 
-            0 4px 12px -2px rgba(0, 0, 0, 0.25),
-            inset 0 1px 1px 0 rgba(255, 255, 255, 0.18);
+            0 4px 16px rgba(139, 200, 73, 0.3),
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.4);
+          transition: all 0.2s ease;
         }
         .liquid-cta-btn:hover {
-          background: #1c1d22;
+          background: #A0D65B;
           box-shadow: 
-            0 6px 16px -2px rgba(0, 0, 0, 0.35),
-            inset 0 1px 1px 0 rgba(255, 255, 255, 0.25);
+            0 6px 20px rgba(139, 200, 73, 0.45),
+            inset 0 1px 1px 0 rgba(255, 255, 255, 0.5);
+          transform: translateY(-1px);
         }
 
         .liquid-mobile-drawer {
-          background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.82) 100%);
-          backdrop-filter: blur(24px) saturate(190%);
-          -webkit-backdrop-filter: blur(24px) saturate(190%);
-          border: 1px solid rgba(255, 255, 255, 0.85);
+          background: linear-gradient(180deg, rgba(32, 47, 29, 0.96) 0%, rgba(27, 40, 25, 0.92) 100%);
+          backdrop-filter: blur(24px) saturate(180%);
+          -webkit-backdrop-filter: blur(24px) saturate(180%);
+          border: 1px solid rgba(255, 255, 255, 0.14);
           box-shadow: 
-            0 25px 50px -12px rgba(0, 0, 0, 0.12),
-            inset 0 1.5px 1px 0 rgba(255, 255, 255, 1);
+            0 25px 50px -12px rgba(0, 0, 0, 0.6),
+            inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.3);
         }
 
         .liquid-mobile-drawer-dark {
-          background: linear-gradient(180deg, rgba(24, 25, 30, 0.92) 0%, rgba(15, 16, 20, 0.85) 100%);
+          background: linear-gradient(180deg, rgba(22, 33, 20, 0.96) 0%, rgba(16, 24, 15, 0.92) 100%);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.18);
+          border: 1px solid rgba(255, 255, 255, 0.16);
           box-shadow: 
-            0 25px 50px -12px rgba(0, 0, 0, 0.6),
-            inset 0 1.5px 1px 0 rgba(255, 255, 255, 0.3);
+            0 25px 50px -12px rgba(0, 0, 0, 0.7),
+            inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.35);
         }
       `}</style>
 
@@ -206,7 +230,7 @@ export const Header: React.FC<HeaderProps> = ({
                   ? 'liquid-glass-bar-dark shadow-2xl backdrop-blur-2xl'
                   : 'liquid-glass-bar-dark'
                 : isScrolled
-                ? 'liquid-glass-bar shadow-[0_25px_50px_-12px_rgba(0,0,0,0.12),0_10px_25px_-5px_rgba(0,0,0,0.06),inset_0_1.5px_1px_0_rgba(255,255,255,0.95)]'
+                ? 'liquid-glass-bar shadow-[0_25px_50px_-12px_rgba(0,0,0,0.6),0_10px_25px_-5px_rgba(0,0,0,0.4),inset_0_1.5px_1px_0_rgba(160,214,91,0.35)]'
                 : 'liquid-glass-bar'
             }`}
           >
@@ -216,25 +240,17 @@ export const Header: React.FC<HeaderProps> = ({
               onClick={handleNavClick}
               className="flex items-center gap-2.5 group cursor-pointer shrink-0 select-none"
             >
-              {/* Minimal Diamond Glass Emblem matching reference image */}
+              {/* Minimal Diamond Glass Emblem with Lime Accent */}
               <div
-                className={`w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] flex items-center justify-center transition-transform duration-200 group-hover:scale-105 ${
-                  isTransparent
-                    ? 'bg-white/10 border border-white/25 shadow-inner'
-                    : 'bg-gradient-to-br from-white/95 to-white/40 border border-white shadow-[0_2px_6px_rgba(0,0,0,0.06),inset_0_1px_1px_rgba(255,255,255,1)]'
-                }`}
+                className="w-7 h-7 sm:w-8 sm:h-8 rounded-[10px] flex items-center justify-center transition-transform duration-200 group-hover:scale-105 bg-white/10 border border-white/20 shadow-inner"
               >
-                <div className="w-2.5 h-2.5 rounded-full bg-[#F66C01] shadow-[0_0_8px_rgba(246,108,1,0.6)] animate-pulse" />
+                <div className="w-2.5 h-2.5 rounded-full bg-[#8BC849] shadow-[0_0_8px_rgba(139,200,73,0.8)] animate-pulse" />
               </div>
 
               {/* Exact Brand Name */}
-              <span
-                className={`font-black text-lg sm:text-[19px] tracking-tight transition-colors ${
-                  isTransparent ? 'text-white' : 'text-[#141519]'
-                }`}
-              >
+              <span className="font-black text-lg sm:text-[19px] tracking-tight text-white transition-colors">
                 FOODIED
-                <span className="text-[#F66C01] ml-0.5">.</span>
+                <span className="text-[#8BC849] ml-0.5">.</span>
               </span>
             </Link>
 
@@ -244,17 +260,13 @@ export const Header: React.FC<HeaderProps> = ({
                 to="/"
                 className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
                   isHome
-                    ? isTransparent
-                      ? 'text-white font-bold'
-                      : 'text-[#111215] font-bold'
-                    : isTransparent
-                    ? 'text-white/70 hover:text-white'
-                    : 'text-[#4B5563] hover:text-[#111215]'
+                    ? 'text-white font-bold'
+                    : 'text-[#C5CCBF] hover:text-[#8BC849]'
                 }`}
               >
                 <span>Home</span>
                 {isHome && (
-                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#F66C01] rounded-full shadow-[0_0_6px_rgba(246,108,1,0.6)]" />
+                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#8BC849] rounded-full shadow-[0_0_6px_rgba(139,200,73,0.8)]" />
                 )}
               </Link>
 
@@ -262,17 +274,13 @@ export const Header: React.FC<HeaderProps> = ({
                 to="/menu"
                 className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
                   isMenu
-                    ? isTransparent
-                      ? 'text-white font-bold'
-                      : 'text-[#111215] font-bold'
-                    : isTransparent
-                    ? 'text-white/70 hover:text-white'
-                    : 'text-[#4B5563] hover:text-[#111215]'
+                    ? 'text-white font-bold'
+                    : 'text-[#C5CCBF] hover:text-[#8BC849]'
                 }`}
               >
                 <span>Menu</span>
                 {isMenu && (
-                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#F66C01] rounded-full shadow-[0_0_6px_rgba(246,108,1,0.6)]" />
+                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#8BC849] rounded-full shadow-[0_0_6px_rgba(139,200,73,0.8)]" />
                 )}
               </Link>
 
@@ -280,28 +288,20 @@ export const Header: React.FC<HeaderProps> = ({
                 to="/experience"
                 className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
                   isExperience
-                    ? isTransparent
-                      ? 'text-white font-bold'
-                      : 'text-[#111215] font-bold'
-                    : isTransparent
-                    ? 'text-white/70 hover:text-white'
-                    : 'text-[#4B5563] hover:text-[#111215]'
+                    ? 'text-white font-bold'
+                    : 'text-[#C5CCBF] hover:text-[#8BC849]'
                 }`}
               >
                 <span>Experience</span>
                 {isExperience && (
-                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#F66C01] rounded-full shadow-[0_0_6px_rgba(246,108,1,0.6)]" />
+                  <span className="absolute -bottom-0.5 left-1/2 -translate-x-1/2 w-1.5 h-1.5 bg-[#8BC849] rounded-full shadow-[0_0_6px_rgba(139,200,73,0.8)]" />
                 )}
               </Link>
 
               <button
                 type="button"
                 onClick={handleContactClick}
-                className={`transition-colors duration-150 py-1 cursor-pointer font-medium whitespace-nowrap ${
-                  isTransparent
-                    ? 'text-white/70 hover:text-white'
-                    : 'text-[#4B5563] hover:text-[#111215]'
-                }`}
+                className="transition-colors duration-150 py-1 cursor-pointer font-medium whitespace-nowrap text-[#C5CCBF] hover:text-[#8BC849]"
               >
                 Contact Us
               </button>
@@ -318,16 +318,14 @@ export const Header: React.FC<HeaderProps> = ({
                       value={searchQuery}
                       onChange={(event) => onSearchChange(event.target.value)}
                       placeholder="Search dishes..."
-                      className="w-32 lg:w-44 px-3 py-1.5 mr-2 rounded-full bg-white/90 text-xs text-gray-800 shadow-sm border border-white/80 focus:outline-none focus:ring-2 focus:ring-[#F66C01]"
+                      className="w-32 lg:w-44 px-3 py-1.5 mr-2 rounded-full bg-[#202F1D] text-xs text-white placeholder-[#929D91] shadow-sm border border-white/15 focus:outline-none focus:ring-2 focus:ring-[#8BC849]"
                     />
                   )}
                   <button
                     onClick={onSearchToggle}
                     aria-label="Search Menu"
                     className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                      isTransparent
-                        ? 'liquid-glass-icon-btn-dark text-white'
-                        : 'liquid-glass-icon-btn text-[#141519]'
+                      isTransparent ? 'liquid-glass-icon-btn-dark' : 'liquid-glass-icon-btn'
                     }`}
                   >
                     <Search className="w-3.5 h-3.5" />
@@ -342,15 +340,15 @@ export const Header: React.FC<HeaderProps> = ({
                 title="View Cart"
                 className={`w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center relative transition-all cursor-pointer shrink-0 ${
                   isCart
-                    ? 'bg-[#F66C01] text-white shadow-sm'
+                    ? 'bg-[#8BC849] text-[#1B2819] shadow-sm'
                     : isTransparent
-                    ? 'liquid-glass-icon-btn-dark text-white'
-                    : 'liquid-glass-icon-btn text-[#141519]'
+                    ? 'liquid-glass-icon-btn-dark'
+                    : 'liquid-glass-icon-btn'
                 }`}
               >
                 <ShoppingBag className="w-3.5 h-3.5 sm:w-4 sm:h-4" />
                 {cartTotalCount > 0 && (
-                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#F66C01] text-white text-[9px] font-black flex items-center justify-center shadow-sm">
+                  <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#8BC849] text-[#1B2819] text-[9px] font-black flex items-center justify-center shadow-sm">
                     {cartTotalCount}
                   </span>
                 )}
@@ -365,16 +363,14 @@ export const Header: React.FC<HeaderProps> = ({
                       title="View My Account & Orders"
                       className={`flex items-center gap-2 pl-2 pr-3.5 py-1.5 rounded-full transition-all duration-200 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98] ${
                         isAccount
-                          ? 'bg-[#111215] text-white ring-2 ring-[#F66C01]/50'
-                          : isTransparent
-                          ? 'bg-white/15 text-white hover:bg-white/25 border border-white/20'
-                          : 'liquid-cta-btn'
+                          ? 'bg-[#293728] text-white ring-2 ring-[#8BC849]/60'
+                          : 'bg-[#202F1D] border border-white/15 text-white hover:border-[#8BC849]'
                       }`}
                     >
-                      <span className="w-6 h-6 rounded-full bg-[#F66C01] text-white flex items-center justify-center text-[10px] font-black uppercase shadow-xs shrink-0">
+                      <span className="w-6 h-6 rounded-full bg-[#8BC849] text-[#1B2819] flex items-center justify-center text-[10px] font-black uppercase shadow-xs shrink-0">
                         {currentUser.email?.[0]?.toUpperCase() || 'U'}
                       </span>
-                      <span className="text-xs font-semibold max-w-[100px] truncate">
+                      <span className="text-xs font-semibold max-w-[100px] truncate text-white">
                         {currentUser.username || currentUser.email?.split('@')[0] || 'My Account'}
                       </span>
                     </Link>
@@ -382,11 +378,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <button
                         onClick={onLogout}
                         title="Sign out"
-                        className={`w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer ${
-                          isTransparent
-                            ? 'text-white/60 hover:text-red-400'
-                            : 'text-gray-400 hover:text-red-500'
-                        }`}
+                        className="w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer text-[#C5CCBF] hover:text-red-400"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                       </button>
@@ -396,19 +388,15 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={onAuthNavigate || (() => navigate('/login'))}
-                      className={`text-xs font-semibold px-2.5 py-1.5 transition-colors cursor-pointer ${
-                        isTransparent
-                          ? 'text-white/80 hover:text-white'
-                          : 'text-[#4B5563] hover:text-[#111215]'
-                      }`}
+                      className="text-xs font-semibold px-2.5 py-1.5 transition-colors cursor-pointer text-[#C5CCBF] hover:text-white"
                     >
                       Sign In
                     </button>
 
-                    {/* Primary Dark Pill Button matching reference image ("Get Started") */}
+                    {/* Primary Lime-Green Pill Button ("Get Started") */}
                     <button
                       onClick={onAuthNavigate || (() => navigate('/register'))}
-                      className="liquid-cta-btn rounded-full px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-semibold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
+                      className="liquid-cta-btn rounded-full px-5 py-2 sm:py-2.5 text-xs sm:text-sm font-bold transition-all duration-200 hover:scale-[1.02] active:scale-[0.98] cursor-pointer flex items-center gap-1.5"
                     >
                       <span>Get Started</span>
                     </button>
@@ -423,9 +411,7 @@ export const Header: React.FC<HeaderProps> = ({
                 aria-label="Toggle navigation menu"
                 aria-expanded={isMobileMenuOpen}
                 className={`md:hidden w-8 h-8 sm:w-9 sm:h-9 rounded-full flex items-center justify-center transition-all cursor-pointer ${
-                  isTransparent
-                    ? 'liquid-glass-icon-btn-dark text-white'
-                    : 'liquid-glass-icon-btn text-[#141519]'
+                  isTransparent ? 'liquid-glass-icon-btn-dark' : 'liquid-glass-icon-btn'
                 }`}
               >
                 {isMobileMenuOpen ? (
@@ -446,7 +432,7 @@ export const Header: React.FC<HeaderProps> = ({
             >
               {/* Navigation links */}
               <div className="space-y-1.5">
-                <p className="text-[10px] uppercase font-bold tracking-widest text-[#F66C01] px-2 mb-2">
+                <p className="text-[10px] uppercase font-bold tracking-widest text-[#8BC849] px-2 mb-2">
                   Navigation
                 </p>
 
@@ -455,10 +441,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={handleNavClick}
                   className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     isHome
-                      ? 'bg-[#111215] text-white shadow-sm'
-                      : isTransparent
-                      ? 'text-white hover:bg-white/10'
-                      : 'text-gray-800 hover:bg-black/5'
+                      ? 'bg-[#8BC849] text-[#1B2819] shadow-sm'
+                      : 'text-[#C5CCBF] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <span>Home</span>
@@ -470,10 +454,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={handleNavClick}
                   className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     isMenu
-                      ? 'bg-[#111215] text-white shadow-sm'
-                      : isTransparent
-                      ? 'text-white hover:bg-white/10'
-                      : 'text-gray-800 hover:bg-black/5'
+                      ? 'bg-[#8BC849] text-[#1B2819] shadow-sm'
+                      : 'text-[#C5CCBF] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -488,10 +470,8 @@ export const Header: React.FC<HeaderProps> = ({
                   onClick={handleNavClick}
                   className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     isExperience
-                      ? 'bg-[#111215] text-white shadow-sm'
-                      : isTransparent
-                      ? 'text-white hover:bg-white/10'
-                      : 'text-gray-800 hover:bg-black/5'
+                      ? 'bg-[#8BC849] text-[#1B2819] shadow-sm'
+                      : 'text-[#C5CCBF] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -504,11 +484,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={handleContactClick}
-                  className={`w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-left transition-colors cursor-pointer ${
-                    isTransparent
-                      ? 'text-white hover:bg-white/10'
-                      : 'text-gray-800 hover:bg-black/5'
-                  }`}
+                  className="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-left transition-colors cursor-pointer text-[#C5CCBF] hover:bg-white/10 hover:text-white"
                 >
                   <span>Contact Us</span>
                   <ArrowRight className="w-4 h-4 opacity-70" />
@@ -516,31 +492,33 @@ export const Header: React.FC<HeaderProps> = ({
               </div>
 
               {/* Mobile Auth / Profile Section */}
-              <div
-                className={`pt-4 mt-4 border-t ${
-                  isTransparent ? 'border-white/15' : 'border-black/5'
-                }`}
-              >
+              <div className="pt-4 mt-4 border-t border-white/12">
                 {currentUser ? (
-                  <div className="space-y-2.5">
-                    <Link
-                      to="/account"
-                      onClick={handleNavClick}
-                      className={`flex items-center gap-3 p-3 rounded-2xl transition-colors ${
-                        isTransparent ? 'bg-white/10 text-white' : 'bg-black/5 text-gray-900'
-                      }`}
+                  <div className="space-y-3">
+                    <div
+                      onClick={() => {
+                        setIsMobileMenuOpen(false);
+                        navigate('/account');
+                      }}
+                      className="flex items-center justify-between p-3 rounded-2xl bg-[#202F1D] border border-white/10 cursor-pointer"
                     >
-                      <span className="w-9 h-9 rounded-full bg-[#F66C01] text-white flex items-center justify-center font-bold text-xs uppercase shadow-xs shrink-0">
-                        {currentUser.email?.[0]?.toUpperCase() || 'U'}
-                      </span>
-                      <div className="min-w-0 flex-1">
-                        <p className="text-xs font-bold truncate">
-                          {currentUser.username || currentUser.email?.split('@')[0]}
-                        </p>
-                        <p className="text-[11px] text-gray-400 truncate">{currentUser.email}</p>
+                      <div className="flex items-center gap-3">
+                        <span className="w-9 h-9 rounded-full bg-[#8BC849] text-[#1B2819] flex items-center justify-center text-xs font-black uppercase">
+                          {currentUser.email?.[0]?.toUpperCase() || 'U'}
+                        </span>
+                        <div>
+                          <p className="text-sm font-bold text-white">
+                            {currentUser.username || 'My Profile'}
+                          </p>
+                          <p className="text-[11px] text-[#929D91]">
+                            {currentUser.email}
+                          </p>
+                        </div>
                       </div>
-                      <span className="text-[11px] font-bold text-[#F66C01]">View Orders</span>
-                    </Link>
+                      <span className="text-xs text-[#8BC849] font-semibold">
+                        View Orders
+                      </span>
+                    </div>
 
                     {onLogout && (
                       <button
@@ -549,9 +527,9 @@ export const Header: React.FC<HeaderProps> = ({
                           setIsMobileMenuOpen(false);
                           onLogout();
                         }}
-                        className="w-full py-2.5 px-3 rounded-2xl text-xs font-semibold text-red-500 hover:bg-red-50/50 flex items-center justify-center gap-2 transition border border-red-200/40"
+                        className="w-full py-2.5 px-4 rounded-full border border-red-500/30 text-red-400 hover:bg-red-500/10 text-xs font-semibold flex items-center justify-center gap-2 transition-colors cursor-pointer"
                       >
-                        <LogOut className="w-3.5 h-3.5" />
+                        <LogOut className="w-4 h-4" />
                         <span>Sign Out</span>
                       </button>
                     )}
@@ -564,11 +542,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setIsMobileMenuOpen(false);
                         onAuthNavigate ? onAuthNavigate() : navigate('/login');
                       }}
-                      className={`py-2.5 px-4 rounded-full text-xs font-semibold text-center transition-colors cursor-pointer ${
-                        isTransparent
-                          ? 'bg-white/15 text-white hover:bg-white/25 border border-white/20'
-                          : 'bg-white border border-gray-200 text-gray-800 hover:bg-gray-50'
-                      }`}
+                      className="py-2.5 px-4 rounded-full text-xs font-semibold text-center transition-colors cursor-pointer bg-white/10 text-white hover:bg-white/20 border border-white/15"
                     >
                       Sign In
                     </button>
@@ -579,7 +553,7 @@ export const Header: React.FC<HeaderProps> = ({
                         setIsMobileMenuOpen(false);
                         onAuthNavigate ? onAuthNavigate() : navigate('/register');
                       }}
-                      className="liquid-cta-btn py-2.5 px-4 rounded-full text-xs font-semibold text-center cursor-pointer"
+                      className="liquid-cta-btn py-2.5 px-4 rounded-full text-xs font-bold text-center cursor-pointer"
                     >
                       Get Started
                     </button>

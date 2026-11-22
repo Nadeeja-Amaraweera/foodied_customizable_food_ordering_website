@@ -171,21 +171,26 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#FAFDF7] text-[#1A1A1A] font-sans relative overflow-x-hidden selection:bg-[#8BC34A] selection:text-white">
+    <div className="min-h-screen bg-[#1B2819] text-white font-sans relative overflow-x-hidden selection:bg-[#8BC849] selection:text-[#1B2819]">
       <FloatingDishClone clone={floatingClone} />
 
-      {/* Top Organic Green Background Curve with lime/olive gradient tones */}
+      {/* Subtle Forest Green Ambient Lighting */}
+      <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#8BC849]/10 blur-[130px] pointer-events-none -z-10" />
+      <div className="absolute top-[45%] -left-32 w-[500px] h-[500px] rounded-full bg-[#8BC849]/08 blur-[140px] pointer-events-none -z-10" />
+      <div className="absolute bottom-[10%] right-[-100px] w-[550px] h-[550px] rounded-full bg-[#8BC849]/08 blur-[140px] pointer-events-none -z-10" />
+
+      {/* Top Organic Deep Forest Green Background Curve */}
       <svg
-        className="block absolute top-0 right-0 w-[96%] sm:w-[86%] md:w-[72%] lg:w-[62%] xl:w-[58%] h-[560px] sm:h-[660px] lg:h-[760px] pointer-events-none z-0 overflow-visible transition-all duration-500"
+        className="block absolute top-0 right-0 w-[96%] sm:w-[86%] md:w-[72%] lg:w-[62%] xl:w-[58%] h-[560px] sm:h-[660px] lg:h-[760px] pointer-events-none z-0 overflow-visible transition-all duration-500 opacity-90"
         viewBox="0 0 850 760"
         fill="none"
         preserveAspectRatio="none"
       >
         <defs>
           <linearGradient id="heroLimeWave" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#8DC63F" />
-            <stop offset="45%" stopColor="#7CB342" />
-            <stop offset="100%" stopColor="#689F38" />
+            <stop offset="0%" stopColor="#253621" stopOpacity="0.85" />
+            <stop offset="55%" stopColor="#202F1D" stopOpacity="0.7" />
+            <stop offset="100%" stopColor="#1B2819" stopOpacity="0.2" />
           </linearGradient>
         </defs>
         <path

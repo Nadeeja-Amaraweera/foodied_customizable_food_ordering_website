@@ -365,20 +365,19 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
         <div className="lg:col-span-6 space-y-6 lg:space-y-7 z-10">
           {/* Small rounded badge: "Hungry?" */}
           <div className="inline-block">
-            <span className="px-5 py-1.5 rounded-full border border-gray-400 text-xs sm:text-sm font-semibold text-gray-800 bg-white shadow-2xs tracking-wide">
+            <span className="px-5 py-1.5 rounded-full border border-white/15 text-xs sm:text-sm font-semibold text-[#C5CCBF] bg-[#293728] shadow-sm tracking-wide">
               Hungry?
             </span>
           </div>
 
           {/* Large Bold Heading */}
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-black tracking-tight leading-[1.08] text-[#111111] font-display">
+          <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-[64px] font-black tracking-tight leading-[1.08] text-white font-display">
             JUST COME TO <br />
-            <span className="text-[#689F38]">FOODIED &amp; ORDER</span>
-            
+            <span className="text-[#8BC849]">FOODIED &amp; ORDER</span>
           </h1>
 
           {/* Short Description */}
-          <p className="text-gray-500 text-xs sm:text-sm md:text-base max-w-md leading-relaxed font-normal">
+          <p className="text-[#C5CCBF] text-xs sm:text-sm md:text-base max-w-md leading-relaxed font-normal">
             Here You Will Find All The Best Quality And Pure Food. Order Now To Satisfy Your Hunger Pangs
           </p>
 
@@ -386,7 +385,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
           <div className="flex flex-wrap items-center gap-3 sm:gap-4 pt-1">
             <button
               onClick={() => navigate('/menu')}
-              className="px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#7CB342] hover:bg-[#689F38] text-white font-bold text-xs sm:text-base shadow-lg hover:shadow-xl shadow-[#7CB342]/25 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2.5 group"
+              className="px-7 sm:px-9 py-3.5 sm:py-4 rounded-full bg-[#8BC849] hover:bg-[#A0D65B] text-[#1B2819] font-bold text-xs sm:text-base shadow-lg hover:shadow-xl shadow-[#8BC849]/25 transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer flex items-center justify-center gap-2.5 group"
             >
               <span>Order Now</span>
               <ArrowRight className="w-4 h-4 stroke-[2.5] group-hover:translate-x-1 transition-transform" />
@@ -394,26 +393,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             <button
               onClick={() => navigate('/experience')}
-              className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/90 hover:bg-gray-900 border-2 border-gray-900 text-gray-900 hover:text-white font-bold text-xs sm:text-base transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-xs hover:shadow-md"
+              className="px-6 sm:px-8 py-3.5 sm:py-4 rounded-full bg-white/5 hover:bg-white/10 border border-white/20 hover:border-[#8BC849] text-white hover:text-[#8BC849] font-bold text-xs sm:text-base transition-all duration-200 flex items-center gap-2 cursor-pointer shadow-sm hover:shadow-md"
             >
-              <Play className="w-4 h-4 fill-current text-[#7CB342]" />
+              <Play className="w-4 h-4 fill-current text-[#8BC849]" />
               <span>Explore Experience</span>
             </button>
           </div>
 
           {/* Active Dish Quick Indicator & Progressive Status */}
           {activeDish && (
-            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-gray-500">
-              <span className="inline-flex items-center gap-1.5 font-semibold text-[#558B2F] bg-[#E8F3DC] px-3.5 py-1.5 rounded-full shadow-2xs">
-                <Utensils className="w-3.5 h-3.5 text-[#689F38]" />
-                Featured: <strong className="text-gray-900 font-bold">{activeDish.name}</strong> • ${Number(activeDish.price).toFixed(2)}
+            <div className="pt-2 flex flex-wrap items-center gap-3 text-xs text-[#929D91]">
+              <span className="inline-flex items-center gap-1.5 font-semibold text-[#8BC849] bg-[#293728] px-3.5 py-1.5 rounded-full border border-white/10 shadow-sm">
+                <Utensils className="w-3.5 h-3.5 text-[#8BC849]" />
+                Featured: <strong className="text-white font-bold">{activeDish.name}</strong> • ${Number(activeDish.price).toFixed(2)}
               </span>
 
               {/* Subtle badge indicating progressive batch count */}
               {displayDishes.length > BATCH_SIZE && (
-                <span className="inline-flex items-center gap-1 text-[11px] text-gray-400 font-medium bg-white/80 px-2.5 py-1 rounded-full border border-gray-200/60">
+                <span className="inline-flex items-center gap-1 text-[11px] text-[#929D91] font-medium bg-[#202F1D] px-2.5 py-1 rounded-full border border-white/10">
                   {Math.min(loadedImageCount, displayDishes.length)} of {displayDishes.length} meals ready
-                  {isLoadingBatch && <Loader2 className="w-3 h-3 animate-spin text-[#7CB342] ml-0.5" />}
+                  {isLoadingBatch && <Loader2 className="w-3 h-3 animate-spin text-[#8BC849] ml-0.5" />}
                 </span>
               )}
             </div>
@@ -469,10 +468,10 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
             <div className="relative z-10 flex flex-col items-center">
               <div
                 key={`main-hero-dish-${animKey}-${activeDish?.id}`}
-                className="relative w-[190px] h-[190px] min-[360px]:w-[220px] min-[360px]:h-[220px] sm:w-[290px] sm:h-[290px] md:w-[320px] md:h-[320px] lg:w-[350px] lg:h-[350px] xl:w-[380px] xl:h-[380px] rounded-full p-2.5 sm:p-5 lg:p-6 bg-[#A4D670] shadow-[0_20px_50px_rgba(0,0,0,0.18)] flex items-center justify-center transition-all duration-500 group animate-dish-float-in"
+                className="relative w-[190px] h-[190px] min-[360px]:w-[220px] min-[360px]:h-[220px] sm:w-[290px] sm:h-[290px] md:w-[320px] md:h-[320px] lg:w-[350px] lg:h-[350px] xl:w-[380px] xl:h-[380px] rounded-full p-2.5 sm:p-5 lg:p-6 bg-[#293728] ring-4 ring-[#8BC849]/40 border-2 border-[#8BC849]/60 shadow-[0_20px_50px_rgba(0,0,0,0.6),0_0_30px_rgba(139,200,73,0.18)] flex items-center justify-center transition-all duration-500 group animate-dish-float-in"
               >
                 {displayedMainImage && !imageErrorMap[activeDish?.id || ''] ? (
-                  <div className="relative w-full h-full rounded-full overflow-hidden bg-white shadow-inner">
+                  <div className="relative w-full h-full rounded-full overflow-hidden bg-[#202F1D] shadow-inner">
                     <img
                       src={displayedMainImage}
                       alt={activeDish?.name || 'Featured Meal'}
@@ -501,31 +500,31 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                     {/* Preloading spinner overlay */}
                     {isMainImagePreloading && (
-                      <div className="absolute inset-0 bg-white/40 backdrop-blur-2xs rounded-full flex items-center justify-center">
-                        <Loader2 className="w-8 h-8 animate-spin text-[#558B2F]" />
+                      <div className="absolute inset-0 bg-black/40 backdrop-blur-2xs rounded-full flex items-center justify-center">
+                        <Loader2 className="w-8 h-8 animate-spin text-[#8BC849]" />
                       </div>
                     )}
                   </div>
                 ) : (
-                  <div className="w-full h-full rounded-full bg-white/80 flex flex-col items-center justify-center text-gray-500 p-4 text-center">
-                    <Utensils className="w-14 h-14 text-[#558B2F]/60 mb-2" />
-                    <span className="text-xs font-bold text-gray-700">
+                  <div className="w-full h-full rounded-full bg-[#202F1D] flex flex-col items-center justify-center text-[#929D91] p-4 text-center">
+                    <Utensils className="w-14 h-14 text-[#8BC849]/60 mb-2" />
+                    <span className="text-xs font-bold text-white">
                       {activeDish?.name || 'Gourmet Dish'}
                     </span>
                   </div>
                 )}
 
                 {/* 4. FLOATING UI TAG - TOP LEFT */}
-                <div className="absolute -top-3 -left-3 sm:-top-5 sm:-left-6 z-25 bg-white/95 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl shadow-xl border border-gray-100/90 flex items-center gap-2 sm:gap-2.5 animate-float-tag-top">
+                <div className="absolute -top-3 -left-3 sm:-top-5 sm:-left-6 z-25 bg-[#202F1D]/90 backdrop-blur-md px-3 sm:px-4 py-1.5 sm:py-2 rounded-2xl shadow-xl border border-white/12 flex items-center gap-2 sm:gap-2.5 animate-float-tag-top">
                   <span className="relative flex h-2.5 w-2.5 shrink-0">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7CB342] opacity-75" />
-                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#7CB342]" />
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#8BC849] opacity-75" />
+                    <span className="relative inline-flex rounded-full h-2.5 w-2.5 bg-[#8BC849]" />
                   </span>
                   <div className="text-left">
-                    <p className="text-[11px] sm:text-xs font-black text-[#1A1A1A] leading-tight line-clamp-1 max-w-[130px] sm:max-w-[170px]">
+                    <p className="text-[11px] sm:text-xs font-black text-white leading-tight line-clamp-1 max-w-[130px] sm:max-w-[170px]">
                       {activeDish?.name || 'Audit Test Gourmet Pasta'}
                     </p>
-                    <p className="text-[10px] sm:text-[11px] font-bold text-[#558B2F]">
+                    <p className="text-[10px] sm:text-[11px] font-bold text-[#8BC849]">
                       ${Number(activeDish?.price || 19.50).toFixed(2)} • {activeDish?.calories || '15-20 min'}
                     </p>
                   </div>
@@ -548,9 +547,9 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                         e
                       )
                     }
-                    className="absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 z-25 bg-white text-[#1A1A1A] px-4 sm:px-5 py-1.5 sm:py-2 rounded-full shadow-xl border border-gray-100 text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 hover:bg-[#7CB342] hover:text-white transition-all cursor-pointer animate-float-tag-bottom whitespace-nowrap"
+                    className="absolute -bottom-3 sm:-bottom-4 left-1/2 -translate-x-1/2 z-25 bg-[#202F1D] text-white px-4 sm:px-5 py-1.5 sm:py-2 rounded-full shadow-xl border border-white/15 text-xs sm:text-sm font-bold flex items-center gap-1.5 sm:gap-2 hover:bg-[#8BC849] hover:text-[#1B2819] transition-all cursor-pointer animate-float-tag-bottom whitespace-nowrap"
                   >
-                    <Sliders className="w-3.5 h-3.5 text-[#558B2F] group-hover:text-white" />
+                    <Sliders className="w-3.5 h-3.5 text-[#8BC849] group-hover:text-[#1B2819]" />
                     <span>Customize (${Number(activeDish.price).toFixed(2)})</span>
                   </button>
                 )}
@@ -573,7 +572,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                     top: pos.top,
                   }}
                   title={`Select "${mini.name}" ($${Number(mini.price).toFixed(2)})`}
-                  className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 w-10 h-10 min-[360px]:w-12 min-[360px]:h-12 sm:w-15 sm:h-15 lg:w-[68px] lg:h-[68px] rounded-full p-0.5 sm:p-1.5 bg-white shadow-[0_8px_20px_rgba(0,0,0,0.14)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.22)] border border-gray-100 hover:scale-115 active:scale-95 transition-all duration-300 cursor-pointer ${pos.animClass} ${isCurrent ? 'ring-2 sm:ring-4 ring-[#7CB342] ring-offset-2 scale-110 shadow-2xl' : ''
+                  className={`absolute -translate-x-1/2 -translate-y-1/2 z-20 w-10 h-10 min-[360px]:w-12 min-[360px]:h-12 sm:w-15 sm:h-15 lg:w-[68px] lg:h-[68px] rounded-full p-0.5 sm:p-1.5 bg-[#202F1D] shadow-[0_8px_20px_rgba(0,0,0,0.4)] hover:shadow-[0_12px_28px_rgba(139,200,73,0.3)] border border-white/15 hover:scale-115 active:scale-95 transition-all duration-300 cursor-pointer ${pos.animClass} ${isCurrent ? 'ring-2 sm:ring-4 ring-[#8BC849] ring-offset-2 ring-offset-[#1B2819] scale-110 shadow-2xl' : ''
                     }`}
                 >
                   <img
@@ -586,7 +585,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
                   {/* Active indicator checkmark */}
                   {isCurrent && (
-                    <span className="absolute -bottom-1 -right-1 bg-[#7CB342] text-white text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow">
+                    <span className="absolute -bottom-1 -right-1 bg-[#8BC849] text-[#1B2819] text-[9px] font-black w-4 h-4 rounded-full flex items-center justify-center shadow">
                       ✓
                     </span>
                   )}

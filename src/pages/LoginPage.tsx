@@ -284,10 +284,10 @@ export const LoginPage: React.FC<LoginPageProps> = ({
   });
 
   return (
-    <div className="min-h-screen w-full bg-[#141519] flex flex-col lg:flex-row items-stretch select-none selection:bg-[#F66C01] selection:text-white">
+    <div className="min-h-screen w-full bg-[#1B2819] flex flex-col lg:flex-row items-stretch select-none selection:bg-[#8BC849] selection:text-[#1B2819]">
       {/* ── Left Side: Brand Visual & Food Photography Experience ── */}
       <div
-        className="relative w-full lg:w-[50%] xl:w-[52%] min-h-[340px] sm:min-h-[420px] lg:min-h-screen bg-[#111215] flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden select-none"
+        className="relative w-full lg:w-[50%] xl:w-[52%] min-h-[340px] sm:min-h-[420px] lg:min-h-screen bg-[#152013] flex flex-col justify-between p-6 sm:p-10 lg:p-14 overflow-hidden select-none"
         onMouseEnter={() => setIsHovered(true)}
         onMouseLeave={() => setIsHovered(false)}
       >
@@ -307,9 +307,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 className="w-full h-full object-cover transform scale-100 transition-transform duration-[6000ms] ease-out will-change-transform"
                 loading={index === 0 ? 'eager' : 'lazy'}
               />
-              {/* Deep charcoal cinematic vignette gradients for perfect typography legibility */}
-              <div className="absolute inset-0 bg-gradient-to-t from-[#141519] via-[#141519]/70 to-[#141519]/40 pointer-events-none" />
-              <div className="absolute inset-0 bg-radial-[circle_at_center,_transparent_0%,_rgba(20,21,25,0.6)_100%] pointer-events-none" />
+              {/* Deep forest cinematic vignette gradients for perfect typography legibility */}
+              <div className="absolute inset-0 bg-gradient-to-t from-[#1B2819] via-[#1B2819]/70 to-[#1B2819]/40 pointer-events-none" />
+              <div className="absolute inset-0 bg-radial-[circle_at_center,_transparent_0%,_rgba(27,40,25,0.6)_100%] pointer-events-none" />
             </div>
           );
         })}
@@ -319,15 +319,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           <button
             type="button"
             onClick={handleBackHome}
-            className="group inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white bg-black/40 hover:bg-black/60 backdrop-blur-md px-4 py-2 rounded-full border border-white/10 transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
+            className="group inline-flex items-center gap-2 text-xs font-semibold text-white/80 hover:text-white bg-[#1B2819]/60 hover:bg-[#1B2819]/80 backdrop-blur-md px-4 py-2 rounded-full border border-white/12 transition-all duration-200 cursor-pointer shadow-sm active:scale-95"
           >
-            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-[#F66C01]" />
+            <ArrowLeft className="w-3.5 h-3.5 transition-transform duration-200 group-hover:-translate-x-0.5 text-[#8BC849]" />
             <span>Back to Foodied</span>
           </button>
 
           {/* Micro Brand Pill */}
           <div className="hidden sm:inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 backdrop-blur-md border border-white/15 text-[11px] font-medium text-white/90">
-            <span className="w-2 h-2 rounded-full bg-[#F66C01] animate-pulse" />
+            <span className="w-2 h-2 rounded-full bg-[#8BC849] animate-pulse" />
             <span>Artisan Kitchen Online</span>
           </div>
         </div>
@@ -335,7 +335,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         {/* Center / Lower Third: Compelling Food Brand Headline & Copy */}
         <div className="relative z-10 max-w-xl my-auto pt-10 pb-6 lg:py-0">
           {/* Tag Pill */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#F66C01]/20 border border-[#F66C01]/30 backdrop-blur-md mb-4 text-[#F66C01] text-xs font-bold tracking-wide uppercase">
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#8BC849]/20 border border-[#8BC849]/30 backdrop-blur-md mb-4 text-[#8BC849] text-xs font-bold tracking-wide uppercase">
             <ChefHat className="w-3.5 h-3.5" />
             <span>{SLIDES[currentSlide].tag}</span>
           </div>
@@ -351,26 +351,26 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           </p>
 
           {/* Description Highlight Requested */}
-          <p className="mt-2 text-xs sm:text-sm text-white/60 leading-relaxed max-w-md">
+          <p className="mt-2 text-xs sm:text-sm text-[#C5CCBF] leading-relaxed max-w-md">
             Continue your flavour journey with Foodied.
           </p>
 
           {/* Key Value Proposition Badges */}
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 pt-6 mt-6 border-t border-white/15">
             <div className="flex items-center gap-2 text-white/90 text-xs font-semibold">
-              <span className="w-6 h-6 rounded-full bg-[#F66C01]/20 flex items-center justify-center text-[#F66C01] shrink-0">
-                <Star className="w-3.5 h-3.5 fill-[#F66C01]" />
+              <span className="w-6 h-6 rounded-full bg-[#8BC849]/20 flex items-center justify-center text-[#8BC849] shrink-0">
+                <Star className="w-3.5 h-3.5 fill-[#8BC849]" />
               </span>
               <span>4.9★ Top Rated</span>
             </div>
             <div className="flex items-center gap-2 text-white/90 text-xs font-semibold">
-              <span className="w-6 h-6 rounded-full bg-[#F66C01]/20 flex items-center justify-center text-[#F66C01] shrink-0">
+              <span className="w-6 h-6 rounded-full bg-[#8BC849]/20 flex items-center justify-center text-[#8BC849] shrink-0">
                 <Sparkles className="w-3.5 h-3.5" />
               </span>
               <span>100% Fresh Daily</span>
             </div>
             <div className="hidden sm:flex items-center gap-2 text-white/90 text-xs font-semibold">
-              <span className="w-6 h-6 rounded-full bg-[#F66C01]/20 flex items-center justify-center text-[#F66C01] shrink-0">
+              <span className="w-6 h-6 rounded-full bg-[#8BC849]/20 flex items-center justify-center text-[#8BC849] shrink-0">
                 <ShieldCheck className="w-3.5 h-3.5" />
               </span>
               <span>Secure Ordering</span>
@@ -390,7 +390,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 aria-label={`Go to slide ${index + 1}`}
                 className={`transition-all duration-300 rounded-full cursor-pointer focus:outline-none ${
                   isActive
-                    ? 'w-8 h-2 bg-[#F66C01] shadow-sm shadow-[#F66C01]/50'
+                    ? 'w-8 h-2 bg-[#8BC849] shadow-sm shadow-[#8BC849]/50'
                     : 'w-2 h-2 bg-white/40 hover:bg-white/70'
                 }`}
               />
@@ -399,23 +399,23 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </div>
       </div>
 
-      {/* ── Right Side: Premium Warm White Login Form Canvas ── */}
-      <div className="w-full lg:w-[50%] xl:w-[48%] bg-[#FAF9F6] flex flex-col justify-between p-6 sm:p-10 lg:p-16 min-h-full">
+      {/* ── Right Side: Dark Forest Login Form Canvas ── */}
+      <div className="w-full lg:w-[50%] xl:w-[48%] bg-[#202F1D] flex flex-col justify-between p-6 sm:p-10 lg:p-16 min-h-full">
         {/* Top Brand Indicator for Desktop & Mobile */}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-8 sm:mb-10">
           <div className="flex items-center gap-2">
-            <span className="text-2xl font-black tracking-tight text-[#141519] flex items-center">
+            <span className="text-2xl font-black tracking-tight text-white flex items-center">
               FOODIED
-              <span className="inline-block w-2 h-2 rounded-full bg-[#F66C01] ml-1 mb-0.5" />
+              <span className="inline-block w-2 h-2 rounded-full bg-[#8BC849] ml-1 mb-0.5" />
             </span>
           </div>
 
-          <div className="text-xs text-gray-500 font-medium">
+          <div className="text-xs text-[#C5CCBF] font-medium">
             <span>New to Foodied?</span>{' '}
             <button
               type="button"
               onClick={handleRegisterClick}
-              className="text-[#F66C01] font-bold hover:text-[#E05D00] transition-colors ml-1 cursor-pointer hover:underline"
+              className="text-[#8BC849] font-bold hover:text-[#A0D65B] transition-colors ml-1 cursor-pointer hover:underline"
             >
               Create an account
             </button>
@@ -426,14 +426,14 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         <div className="w-full max-w-[420px] mx-auto my-auto">
           {/* Header Texts Required */}
           <div className="mb-8">
-            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#F66C01]/10 text-[#F66C01] text-xs font-bold tracking-wide mb-3">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#8BC849]/15 text-[#8BC849] text-xs font-bold tracking-wide mb-3">
               <Sparkles className="w-3.5 h-3.5" />
               <span>Welcome back!</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-[#141519] tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
               Good food starts here.
             </h2>
-            <p className="text-sm text-gray-500 font-normal mt-1.5 leading-relaxed">
+            <p className="text-sm text-[#C5CCBF] font-normal mt-1.5 leading-relaxed">
               Continue your flavour journey with Foodied. Sign in and discover something delicious.
             </p>
           </div>
@@ -442,9 +442,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
           {errors.general && (
             <div
               role="alert"
-              className="mb-5 p-3.5 rounded-xl bg-red-50 border border-red-200 text-xs sm:text-[13px] text-red-700 flex items-start gap-2.5 animate-in fade-in duration-200"
+              className="mb-5 p-3.5 rounded-xl bg-red-500/15 border border-red-500/30 text-xs sm:text-[13px] text-red-400 flex items-start gap-2.5 animate-in fade-in duration-200"
             >
-              <div className="w-4 h-4 rounded-full bg-red-100 flex items-center justify-center shrink-0 mt-0.5 text-red-600 font-bold text-xs">
+              <div className="w-4 h-4 rounded-full bg-red-500/20 flex items-center justify-center shrink-0 mt-0.5 text-red-400 font-bold text-xs">
                 !
               </div>
               <div className="flex-1 font-medium">{errors.general}</div>
@@ -457,12 +457,12 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             <div>
               <label
                 htmlFor="username-input"
-                className="block text-xs font-semibold text-gray-700 mb-1.5"
+                className="block text-xs font-semibold text-[#C5CCBF] mb-1.5"
               >
                 Email or Username
               </label>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#929D91]">
                   <Mail className="w-4 h-4" />
                 </div>
                 <input
@@ -476,15 +476,15 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   placeholder="name@example.com or username"
                   autoComplete="username"
                   disabled={isLoading}
-                  className={`w-full h-11 pl-10 pr-4 rounded-xl border text-sm text-gray-900 placeholder-gray-400 bg-white transition-all duration-150 focus:outline-none ${
+                  className={`w-full h-11 pl-10 pr-4 rounded-xl border text-sm text-white placeholder-[#929D91] bg-[#293728] transition-all duration-150 focus:outline-none ${
                     errors.username
-                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                      : 'border-gray-200 hover:border-gray-300 focus:border-[#F66C01] focus:ring-3 focus:ring-[#F66C01]/15'
-                  } disabled:bg-gray-100 disabled:cursor-not-allowed shadow-2xs`}
+                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-400/20'
+                      : 'border-white/12 hover:border-white/25 focus:border-[#8BC849] focus:ring-3 focus:ring-[#8BC849]/20'
+                  } disabled:bg-[#202F1D] disabled:cursor-not-allowed shadow-2xs`}
                 />
               </div>
               {errors.username && (
-                <p className="text-xs text-red-500 mt-1 pl-1 font-medium">{errors.username}</p>
+                <p className="text-xs text-red-400 mt-1 pl-1 font-medium">{errors.username}</p>
               )}
             </div>
 
@@ -493,20 +493,20 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <div className="flex items-center justify-between mb-1.5">
                 <label
                   htmlFor="password-input"
-                  className="block text-xs font-semibold text-gray-700"
+                  className="block text-xs font-semibold text-[#C5CCBF]"
                 >
                   Password
                 </label>
                 <button
                   type="button"
                   onClick={handleForgotClick}
-                  className="text-xs font-semibold text-[#F66C01] hover:text-[#E05D00] transition-colors cursor-pointer hover:underline"
+                  className="text-xs font-semibold text-[#8BC849] hover:text-[#A0D65B] transition-colors cursor-pointer hover:underline"
                 >
                   Forgot password?
                 </button>
               </div>
               <div className="relative">
-                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
+                <div className="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-[#929D91]">
                   <Lock className="w-4 h-4" />
                 </div>
                 <input
@@ -520,24 +520,24 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   placeholder="Enter your password"
                   autoComplete="current-password"
                   disabled={isLoading}
-                  className={`w-full h-11 pl-10 pr-11 rounded-xl border text-sm text-gray-900 placeholder-gray-400 bg-white transition-all duration-150 focus:outline-none ${
+                  className={`w-full h-11 pl-10 pr-11 rounded-xl border text-sm text-white placeholder-[#929D91] bg-[#293728] transition-all duration-150 focus:outline-none ${
                     errors.password
-                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-100'
-                      : 'border-gray-200 hover:border-gray-300 focus:border-[#F66C01] focus:ring-3 focus:ring-[#F66C01]/15'
-                  } disabled:bg-gray-100 disabled:cursor-not-allowed shadow-2xs`}
+                      ? 'border-red-400 focus:border-red-500 focus:ring-2 focus:ring-red-400/20'
+                      : 'border-white/12 hover:border-white/25 focus:border-[#8BC849] focus:ring-3 focus:ring-[#8BC849]/20'
+                  } disabled:bg-[#202F1D] disabled:cursor-not-allowed shadow-2xs`}
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword((prev) => !prev)}
                   tabIndex={-1}
                   aria-label={showPassword ? 'Hide password' : 'Show password'}
-                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600 focus:outline-none p-1 transition-colors cursor-pointer"
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#929D91] hover:text-white focus:outline-none p-1 transition-colors cursor-pointer"
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
               </div>
               {errors.password && (
-                <p className="text-xs text-red-500 mt-1 pl-1 font-medium">{errors.password}</p>
+                <p className="text-xs text-red-400 mt-1 pl-1 font-medium">{errors.password}</p>
               )}
             </div>
 
@@ -548,9 +548,9 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                   type="checkbox"
                   checked={rememberMe}
                   onChange={(e) => setRememberMe(e.target.checked)}
-                  className="w-4 h-4 rounded border-gray-300 text-[#F66C01] focus:ring-[#F66C01]/30 cursor-pointer accent-[#F66C01]"
+                  className="w-4 h-4 rounded border-white/20 text-[#8BC849] focus:ring-[#8BC849]/30 cursor-pointer accent-[#8BC849]"
                 />
-                <span className="text-xs font-medium text-gray-600 hover:text-gray-900 transition-colors">
+                <span className="text-xs font-medium text-[#C5CCBF] hover:text-white transition-colors">
                   Remember me on this device
                 </span>
               </label>
@@ -561,11 +561,11 @@ export const LoginPage: React.FC<LoginPageProps> = ({
               <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full h-12 rounded-xl bg-[#F66C01] hover:bg-[#E05D00] active:scale-[0.99] text-white text-sm font-bold tracking-wide transition-all duration-200 shadow-md shadow-[#F66C01]/25 hover:shadow-lg hover:shadow-[#F66C01]/35 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full h-12 rounded-xl bg-[#8BC849] hover:bg-[#A0D65B] active:scale-[0.99] text-[#1B2819] text-sm font-bold tracking-wide transition-all duration-200 shadow-md shadow-[#8BC849]/25 hover:shadow-lg hover:shadow-[#8BC849]/35 flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
               >
                 {isLoading ? (
                   <>
-                    <Loader2 className="w-4 h-4 animate-spin text-white" />
+                    <Loader2 className="w-4 h-4 animate-spin text-[#1B2819]" />
                     <span>Signing in to Foodied...</span>
                   </>
                 ) : (
@@ -579,8 +579,8 @@ export const LoginPage: React.FC<LoginPageProps> = ({
 
             {/* Divider: "or continue with" */}
             <div className="relative flex items-center justify-center my-6">
-              <div className="border-t border-gray-200 w-full" />
-              <span className="absolute bg-[#FAF9F6] px-3 text-xs text-gray-400 font-medium select-none">
+              <div className="border-t border-white/12 w-full" />
+              <span className="absolute bg-[#202F1D] px-3 text-xs text-[#929D91] font-medium select-none">
                 or continue with
               </span>
             </div>
@@ -591,7 +591,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 type="button"
                 onClick={() => handleSocialClick()}
                 disabled={isLoading}
-                className="w-full h-11 rounded-xl border border-gray-200 bg-white hover:bg-gray-50/90 active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-2.5 text-xs font-semibold text-gray-700 shadow-2xs hover:border-gray-300 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                className="w-full h-11 rounded-xl border border-white/12 bg-[#293728] hover:bg-[#303D2B] active:scale-[0.99] transition-all duration-150 flex items-center justify-center gap-2.5 text-xs font-semibold text-white shadow-2xs hover:border-white/25 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
               >
                 <svg className="w-4 h-4 shrink-0" viewBox="0 0 24 24" aria-hidden="true">
                   <path
@@ -618,7 +618,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
         </div>
 
         {/* Bottom Trust & Legal Footer */}
-        <div className="pt-8 text-center text-xs text-gray-400">
+        <div className="pt-8 text-center text-xs text-[#929D91]">
           <p>
             By signing in, you agree to Foodied's Terms of Service and Privacy Policy.
           </p>
@@ -628,28 +628,28 @@ export const LoginPage: React.FC<LoginPageProps> = ({
       {/* ── Forgot Password Modal ── */}
       {showForgotModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs animate-in fade-in duration-200">
-          <div className="w-full max-w-md bg-white rounded-2xl p-6 sm:p-7 shadow-2xl border border-gray-100 relative">
+          <div className="w-full max-w-md bg-[#293728] rounded-2xl p-6 sm:p-7 shadow-2xl border border-white/15 relative text-white">
             <button
               type="button"
               onClick={() => setShowForgotModal(false)}
-              className="absolute top-4 right-4 text-gray-400 hover:text-gray-700 p-1 rounded-full transition-colors cursor-pointer"
+              className="absolute top-4 right-4 text-[#929D91] hover:text-white p-1 rounded-full transition-colors cursor-pointer"
             >
               <X className="w-5 h-5" />
             </button>
 
-            <div className="w-10 h-10 rounded-full bg-[#F66C01]/10 text-[#F66C01] flex items-center justify-center mb-4">
+            <div className="w-10 h-10 rounded-full bg-[#202F1D] text-[#8BC849] flex items-center justify-center mb-4 border border-white/10">
               <Mail className="w-5 h-5" />
             </div>
 
-            <h3 className="text-xl font-bold text-gray-900">Reset your password</h3>
-            <p className="text-xs text-gray-500 mt-1 mb-5 leading-relaxed">
+            <h3 className="text-xl font-bold text-white">Reset your password</h3>
+            <p className="text-xs text-[#C5CCBF] mt-1 mb-5 leading-relaxed">
               Enter your registered email address and we'll send you instructions to reset your password.
             </p>
 
             {forgotSentSuccess ? (
-              <div className="p-4 rounded-xl bg-green-50 border border-green-200 text-xs text-green-800 space-y-3">
-                <div className="flex items-center gap-2 font-bold text-green-900">
-                  <Check className="w-4 h-4 text-green-600" />
+              <div className="p-4 rounded-xl bg-[#202F1D] border border-white/12 text-xs text-[#C5CCBF] space-y-3">
+                <div className="flex items-center gap-2 font-bold text-[#8BC849]">
+                  <Check className="w-4 h-4 text-[#8BC849]" />
                   <span>Reset link dispatched</span>
                 </div>
                 <p>
@@ -658,7 +658,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                 <button
                   type="button"
                   onClick={() => setShowForgotModal(false)}
-                  className="w-full py-2 bg-white rounded-lg border border-green-300 text-green-900 font-semibold hover:bg-green-100/50 transition-colors"
+                  className="w-full py-2 bg-[#8BC849] text-[#1B2819] rounded-lg font-bold hover:bg-[#A0D65B] transition-colors cursor-pointer"
                 >
                   Close
                 </button>
@@ -666,7 +666,7 @@ export const LoginPage: React.FC<LoginPageProps> = ({
             ) : (
               <form onSubmit={handleForgotSubmit} className="space-y-4">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1">
+                  <label className="block text-xs font-semibold text-[#C5CCBF] mb-1">
                     Email address
                   </label>
                   <input
@@ -675,21 +675,21 @@ export const LoginPage: React.FC<LoginPageProps> = ({
                     value={forgotEmail}
                     onChange={(e) => setForgotEmail(e.target.value)}
                     placeholder="Enter your email"
-                    className="w-full h-11 px-3.5 rounded-xl border border-gray-200 text-sm text-gray-900 focus:outline-none focus:border-[#F66C01] focus:ring-2 focus:ring-[#F66C01]/20 transition-all"
+                    className="w-full h-11 px-3.5 rounded-xl border border-white/12 bg-[#202F1D] text-sm text-white placeholder-[#929D91] focus:outline-none focus:border-[#8BC849] focus:ring-2 focus:ring-[#8BC849]/20 transition-all"
                   />
                 </div>
                 <div className="flex items-center gap-2 pt-1">
                   <button
                     type="button"
                     onClick={() => setShowForgotModal(false)}
-                    className="flex-1 h-10 rounded-xl border border-gray-200 text-xs font-semibold text-gray-600 hover:bg-gray-50 transition-colors cursor-pointer"
+                    className="flex-1 h-10 rounded-xl border border-white/12 text-xs font-semibold text-[#C5CCBF] hover:bg-[#303D2B] transition-colors cursor-pointer"
                   >
                     Cancel
                   </button>
                   <button
                     type="submit"
                     disabled={isForgotSending}
-                    className="flex-1 h-10 rounded-xl bg-[#F66C01] hover:bg-[#E05D00] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm shadow-[#F66C01]/20 cursor-pointer disabled:opacity-60"
+                    className="flex-1 h-10 rounded-xl bg-[#8BC849] hover:bg-[#A0D65B] text-[#1B2819] text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-sm shadow-[#8BC849]/20 cursor-pointer disabled:opacity-60"
                   >
                     {isForgotSending ? (
                       <Loader2 className="w-3.5 h-3.5 animate-spin" />

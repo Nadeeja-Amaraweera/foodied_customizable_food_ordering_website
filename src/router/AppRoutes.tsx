@@ -223,6 +223,14 @@ function Router() {
             </RequiredAuth>
           }
         />
+        <Route
+          path="/food-experience"
+          element={
+            <RequiredAuth roles={["ADMIN", "USER"]}>
+              <FoodExperiencePage />
+            </RequiredAuth>
+          }
+        />
 
         {/* Catch-all redirect to Admin Dashboard or Home */}
         <Route path="*" element={<Navigate to="/admin/dashboard" replace />} />
