@@ -187,4 +187,79 @@
   animation: floatTagBottomLevitate 3.5s ease-in-out infinite;
 }
 
+/* Botanical Gentle Organic Floating Animations (5s - 9s cycles) */
+@keyframes floatGentleSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-14px) rotate(3deg);
+  }
+}
+
+@keyframes floatGentleMedium {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-2.5deg);
+  }
+}
+
+@keyframes floatGentleSway {
+  0%, 100% {
+    transform: translate(0px, 0px) rotate(0deg);
+  }
+  33% {
+    transform: translate(6px, -12px) rotate(2deg);
+  }
+  66% {
+    transform: translate(-5px, -6px) rotate(-3deg);
+  }
+}
+
+@keyframes floatGentleReverse {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(12px) rotate(-2deg);
+  }
+}
+
+.animate-float-slow {
+  animation: floatGentleSlow 7.5s ease-in-out infinite;
+}
+
+.animate-float-medium {
+  animation: floatGentleMedium 5.8s ease-in-out infinite;
+}
+
+.animate-float-sway {
+  animation: floatGentleSway 8.5s ease-in-out infinite;
+}
+
+.animate-float-reverse {
+  animation: floatGentleReverse 6.5s ease-in-out infinite;
+}
+
+/* Accessibility: Disable floating when user prefers reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-slow,
+  .animate-float-medium,
+  .animate-float-sway,
+  .animate-float-reverse,
+  .animate-zero-gravity,
+  .animate-float-mini-1,
+  .animate-float-mini-2,
+  .animate-float-mini-3,
+  .animate-float-mini-4,
+  .animate-float-mini-5,
+  .animate-float-tag-top,
+  .animate-float-tag-bottom {
+    animation: none !important;
+    transform: none !important;
+  }
+}
+
 

@@ -1,4 +1,5 @@
 export { HeroSection } from './HeroSection';
+export { FoodCategoriesSection } from './FoodCategoriesSection';
 export { FeaturedSection } from './FeaturedSection';
 export { FreshIngredientsSection } from './FreshIngredientsSection';
 export { FoodExperienceSection } from './FoodExperienceSection';

@@ -6,6 +6,7 @@ import { Footer } from '../components/layout/Footer';
 import { FloatingDishClone, StoreToast } from '../components/StoreOverlays';
 import {
   HeroSection,
+  FoodCategoriesSection,
   ChefsSection,
   FeaturedSection,
   FreshIngredientsSection,
@@ -176,6 +177,14 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
 
       {/* Subtle Forest Green Ambient Lighting */}
       <div className="absolute top-0 right-0 w-[600px] h-[600px] rounded-full bg-[#8BC849]/10 blur-[130px] pointer-events-none -z-10" />
+      {/* Warm Ambient Food Showcase Lighting (#FFF7ED at 12% opacity) */}
+      <div
+        className="absolute top-12 right-0 sm:right-12 w-[480px] sm:w-[620px] h-[480px] sm:h-[620px] rounded-full pointer-events-none -z-10"
+        style={{
+          background: 'radial-gradient(circle, rgba(255, 247, 237, 0.12) 0%, rgba(254, 215, 170, 0.06) 40%, transparent 70%)',
+          filter: 'blur(110px)',
+        }}
+      />
       <div className="absolute top-[45%] -left-32 w-[500px] h-[500px] rounded-full bg-[#8BC849]/08 blur-[140px] pointer-events-none -z-10" />
       <div className="absolute bottom-[10%] right-[-100px] w-[550px] h-[550px] rounded-full bg-[#8BC849]/08 blur-[140px] pointer-events-none -z-10" />
 
@@ -229,10 +238,13 @@ export const HomeScreen: React.FC<HomeScreenProps> = ({
           backendProducts={backendProducts}
         />
 
-        {/* 3. Special Chef Section: "Crafted With Passion - Meet the Art Behind Every Bite" */}
+        {/* 3. Food Categories Discovery: Quick Navigation by Cuisine/Category */}
+        <FoodCategoriesSection />
+
+        {/* 4. Special Chef Section: "Crafted With Passion - Meet the Art Behind Every Bite" */}
         <ChefsSection />
 
-        {/* 4. Featured Favorites: Real Backend Dishes with Customization & Quick Order */}
+        {/* 5. Featured Favorites: Real Backend Dishes with Customization & Quick Order */}
         <FeaturedSection
           products={backendProducts}
           onCustomizeDish={openCustomerCustomizer}

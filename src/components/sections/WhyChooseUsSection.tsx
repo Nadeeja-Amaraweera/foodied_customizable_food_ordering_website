@@ -1,9 +1,17 @@
 import React from 'react';
 import { Sliders, Film, ShoppingBag, Clock } from 'lucide-react';
+import { BasilLeaf, HerbSprig } from '../common/BotanicalDecorations';
 
 export const WhyChooseUsSection: React.FC = () => {
   return (
     <section id="why-choose" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-20 text-center">
+      {/* Botanical Margin Accents */}
+      <div className="absolute top-10 left-6 pointer-events-none opacity-30 hidden lg:block animate-float-slow">
+        <BasilLeaf size={64} rotation={-20} />
+      </div>
+      <div className="absolute bottom-6 right-8 pointer-events-none opacity-30 hidden lg:block animate-float-medium">
+        <HerbSprig size={56} rotation={25} />
+      </div>
       {/* Eyebrow */}
       <span className="text-xs font-bold uppercase tracking-wider text-[#8BC849] bg-[#293728] border border-white/12 px-3.5 py-1.5 rounded-full inline-block mb-3">
         The Foodied Difference

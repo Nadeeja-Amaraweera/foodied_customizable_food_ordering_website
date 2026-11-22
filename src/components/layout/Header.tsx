@@ -119,32 +119,32 @@ export const Header: React.FC<HeaderProps> = ({
       {/* ── Component-Specific Liquid Glass CSS (Forest Theme) ── */}
       <style>{`
         .liquid-glass-bar {
-          background: linear-gradient(180deg, rgba(32, 47, 29, 0.88) 0%, rgba(27, 40, 25, 0.78) 100%);
-          backdrop-filter: blur(20px) saturate(180%);
-          -webkit-backdrop-filter: blur(20px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.14);
+          background: linear-gradient(180deg, rgba(32, 47, 29, 0.90) 0%, rgba(27, 40, 25, 0.82) 100%);
+          backdrop-filter: blur(24px) saturate(180%);
+          -webkit-backdrop-filter: blur(24px) saturate(180%);
+          border: 1px solid rgba(255, 255, 255, 0.18);
           box-shadow: 
-            0 20px 45px -15px rgba(0, 0, 0, 0.5),
-            0 6px 16px -4px rgba(0, 0, 0, 0.3),
-            inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.28),
+            0 20px 45px -15px rgba(0, 0, 0, 0.55),
+            0 8px 20px -4px rgba(0, 0, 0, 0.35),
+            inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.30),
             inset 0 -1px 2px 0 rgba(0, 0, 0, 0.3);
         }
 
         .liquid-glass-bar-dark {
-          background: linear-gradient(180deg, rgba(22, 33, 20, 0.92) 0%, rgba(16, 24, 15, 0.85) 100%);
+          background: linear-gradient(180deg, rgba(22, 33, 20, 0.94) 0%, rgba(16, 24, 15, 0.88) 100%);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.16);
+          border: 1px solid rgba(255, 255, 255, 0.18);
           box-shadow: 
-            0 20px 45px -15px rgba(0, 0, 0, 0.6),
-            0 6px 16px -4px rgba(0, 0, 0, 0.4),
+            0 20px 45px -15px rgba(0, 0, 0, 0.65),
+            0 8px 20px -4px rgba(0, 0, 0, 0.45),
             inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.35),
             inset 0 -1px 2px 0 rgba(0, 0, 0, 0.35);
         }
 
         .liquid-glass-icon-btn {
           background: rgba(255, 255, 255, 0.08);
-          border: 1px solid rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.16);
           color: #FFFFFF;
           box-shadow: 
             0 2px 8px -1px rgba(0, 0, 0, 0.25),
@@ -162,7 +162,7 @@ export const Header: React.FC<HeaderProps> = ({
 
         .liquid-glass-icon-btn-dark {
           background: rgba(255, 255, 255, 0.08);
-          border: 1px solid rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.16);
           color: #FFFFFF;
           box-shadow: 
             0 2px 8px -1px rgba(0, 0, 0, 0.30),
@@ -200,7 +200,7 @@ export const Header: React.FC<HeaderProps> = ({
           background: linear-gradient(180deg, rgba(32, 47, 29, 0.96) 0%, rgba(27, 40, 25, 0.92) 100%);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.14);
+          border: 1px solid rgba(255, 255, 255, 0.18);
           box-shadow: 
             0 25px 50px -12px rgba(0, 0, 0, 0.6),
             inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.3);
@@ -210,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({
           background: linear-gradient(180deg, rgba(22, 33, 20, 0.96) 0%, rgba(16, 24, 15, 0.92) 100%);
           backdrop-filter: blur(24px) saturate(180%);
           -webkit-backdrop-filter: blur(24px) saturate(180%);
-          border: 1px solid rgba(255, 255, 255, 0.16);
+          border: 1px solid rgba(255, 255, 255, 0.18);
           box-shadow: 
             0 25px 50px -12px rgba(0, 0, 0, 0.7),
             inset 0 1.5px 1px 0 rgba(160, 214, 91, 0.35);
@@ -255,13 +255,13 @@ export const Header: React.FC<HeaderProps> = ({
             </Link>
 
             {/* ── 2. Center: Navigation Links ── */}
-            <nav className="hidden md:flex items-center gap-4 lg:gap-8 text-xs lg:text-sm font-medium">
+            <nav className="hidden md:flex items-center gap-4 lg:gap-8 text-xs lg:text-sm font-semibold">
               <Link
                 to="/"
                 className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
                   isHome
                     ? 'text-white font-bold'
-                    : 'text-[#C5CCBF] hover:text-[#8BC849]'
+                    : 'text-[#E2E8F0] hover:text-[#8BC849]'
                 }`}
               >
                 <span>Home</span>
@@ -275,7 +275,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
                   isMenu
                     ? 'text-white font-bold'
-                    : 'text-[#C5CCBF] hover:text-[#8BC849]'
+                    : 'text-[#E2E8F0] hover:text-[#8BC849]'
                 }`}
               >
                 <span>Menu</span>
@@ -289,7 +289,7 @@ export const Header: React.FC<HeaderProps> = ({
                 className={`transition-colors duration-150 relative py-1 whitespace-nowrap ${
                   isExperience
                     ? 'text-white font-bold'
-                    : 'text-[#C5CCBF] hover:text-[#8BC849]'
+                    : 'text-[#E2E8F0] hover:text-[#8BC849]'
                 }`}
               >
                 <span>Experience</span>
@@ -301,7 +301,7 @@ export const Header: React.FC<HeaderProps> = ({
               <button
                 type="button"
                 onClick={handleContactClick}
-                className="transition-colors duration-150 py-1 cursor-pointer font-medium whitespace-nowrap text-[#C5CCBF] hover:text-[#8BC849]"
+                className="transition-colors duration-150 py-1 cursor-pointer font-semibold whitespace-nowrap text-[#E2E8F0] hover:text-[#8BC849]"
               >
                 Contact Us
               </button>
@@ -378,7 +378,7 @@ export const Header: React.FC<HeaderProps> = ({
                       <button
                         onClick={onLogout}
                         title="Sign out"
-                        className="w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer text-[#C5CCBF] hover:text-red-400"
+                        className="w-8 h-8 rounded-full flex items-center justify-center transition-colors cursor-pointer text-[#E2E8F0] hover:text-red-400"
                       >
                         <LogOut className="w-3.5 h-3.5" />
                       </button>
@@ -388,7 +388,7 @@ export const Header: React.FC<HeaderProps> = ({
                   <div className="flex items-center gap-2">
                     <button
                       onClick={onAuthNavigate || (() => navigate('/login'))}
-                      className="text-xs font-semibold px-2.5 py-1.5 transition-colors cursor-pointer text-[#C5CCBF] hover:text-white"
+                      className="text-xs font-semibold px-2.5 py-1.5 transition-colors cursor-pointer text-[#E2E8F0] hover:text-white"
                     >
                       Sign In
                     </button>
@@ -442,7 +442,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     isHome
                       ? 'bg-[#8BC849] text-[#1B2819] shadow-sm'
-                      : 'text-[#C5CCBF] hover:bg-white/10 hover:text-white'
+                      : 'text-[#E2E8F0] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <span>Home</span>
@@ -455,7 +455,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     isMenu
                       ? 'bg-[#8BC849] text-[#1B2819] shadow-sm'
-                      : 'text-[#C5CCBF] hover:bg-white/10 hover:text-white'
+                      : 'text-[#E2E8F0] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -471,7 +471,7 @@ export const Header: React.FC<HeaderProps> = ({
                   className={`flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold transition-colors ${
                     isExperience
                       ? 'bg-[#8BC849] text-[#1B2819] shadow-sm'
-                      : 'text-[#C5CCBF] hover:bg-white/10 hover:text-white'
+                      : 'text-[#E2E8F0] hover:bg-white/10 hover:text-white'
                   }`}
                 >
                   <div className="flex items-center gap-2.5">
@@ -484,7 +484,7 @@ export const Header: React.FC<HeaderProps> = ({
                 <button
                   type="button"
                   onClick={handleContactClick}
-                  className="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-left transition-colors cursor-pointer text-[#C5CCBF] hover:bg-white/10 hover:text-white"
+                  className="w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-sm font-semibold text-left transition-colors cursor-pointer text-[#E2E8F0] hover:bg-white/10 hover:text-white"
                 >
                   <span>Contact Us</span>
                   <ArrowRight className="w-4 h-4 opacity-70" />

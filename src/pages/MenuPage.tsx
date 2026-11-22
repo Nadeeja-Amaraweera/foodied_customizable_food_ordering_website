@@ -29,11 +29,23 @@ export const MenuPage: React.FC = () => {
 
   const [backendProducts, setBackendProducts] = useState<AdminProduct[]>([]);
   const [isLoading, setIsLoading] = useState(true);
-  const [selectedCategory, setSelectedCategory] = useState('All');
+  const [selectedCategory, setSelectedCategory] = useState<string>(() => {
+    const params = new URLSearchParams(window.location.search);
+    return params.get('category') || 'All';
+  });
   const [searchQuery, setSearchQuery] = useState('');
   const [isSearchOpen, setIsSearchOpen] = useState(false);
   const [selectedCardId, setSelectedCardId] = useState<string | null>(null);
   const [toastMessage, setToastMessage] = useState<string | null>(null);
+
+  // Sync category when navigating with query parameters
+  useEffect(() => {
+    const params = new URLSearchParams(location.search);
+    const cat = params.get('category');
+    if (cat) {
+      setSelectedCategory(cat);
+    }
+  }, [location.search]);
 
   // Current user derived from AuthContext
   const currentUser: User | null = useMemo(() => {
@@ -181,7 +193,7 @@ export const MenuPage: React.FC = () => {
       />
 
       {/* Main Dedicated Menu View */}
-      <main className="relative z-10 pt-6 pb-20">
+      <main className="relative z-10 pt-4 sm:pt-6 pb-20">
         <RegularFoodSection
           regularItems={menuItems}
           categories={categories}
@@ -190,6 +202,8 @@ export const MenuPage: React.FC = () => {
           selectedCardId={selectedCardId}
           onCustomizeDish={openCustomerCustomizer}
           isLoading={isLoading}
+          searchQuery={searchQuery}
+          onSearchChange={setSearchQuery}
         />
       </main>
 

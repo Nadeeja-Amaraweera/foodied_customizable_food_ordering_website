@@ -4,6 +4,7 @@ import { ArrowRight, Utensils, Sliders, Clock, Plus, Check } from 'lucide-react'
 import { AdminProduct } from '../../services/adminApi';
 import { MenuItem } from '../../types';
 import { useCart } from '../../context/CartContext';
+import { RosemaryBranch, CherryTomato } from '../common/BotanicalDecorations';
 
 export interface FeaturedSectionProps {
   products?: AdminProduct[];
@@ -89,6 +90,14 @@ export const FeaturedSection: React.FC<FeaturedSectionProps> = ({
 
   return (
     <section id="special" className="relative z-10 max-w-7xl mx-auto px-4 sm:px-8 py-20 bg-transparent">
+      {/* Botanical Margin Accents */}
+      <div className="absolute top-12 -left-6 pointer-events-none opacity-30 hidden lg:block animate-float-slow">
+        <RosemaryBranch size={70} rotation={-15} />
+      </div>
+      <div className="absolute bottom-10 -right-6 pointer-events-none opacity-35 hidden lg:block animate-float-medium">
+        <CherryTomato size={38} rotation={22} />
+      </div>
+
       {/* Section Header */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-16">
         <div>
